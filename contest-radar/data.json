@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T13:29:00.772473Z",
+  "generated_at": "2026-11-29T22:43:10.354165Z",
   "analysis": {
     "mode": "rules",
     "ai_analyzed": 0,
@@ -323,7 +323,7 @@
       "event_end": "2026-12-13T12:00:00Z",
       "published_at": "2026-12-11T12:00:00Z",
       "discovered_at": "2026-10-28T17:14:13.761771Z",
-      "summary": "niteCTF, hosted by Cryptonite, is designed to help students explore new & diverse areas of cybersecurity while providing a platform for experienced players to sharpen their skills. The CTF features a wide range of challenges spanning multiple domains including Hardware Security, Cryptography, Web Exploitation, Digital Forensics, Binary Exploitation, Reverse Engineering, and more! ~ hosted by Cryptonite Industry Sponsor: Hex-Rays Infra sponsored by goo.gle/ctfsponsorship",
+      "summary": "niteCTF, hosted by Cryptonite, is designed to help students explore new & diverse areas of cybersecurity while providing a platform for experienced players to sharpen their skills. The CTF features a wide range of challenges spanning multiple domains including Hardware Security, Cryptography, Web Exploitation, Digital Forensics, Binary Exploitation, Reverse Engineering, and more! Join the official discord for updates: https://discord.gg/jw8bdf3Hw4 ~ hosted by Cryptonite Industry Sponsor: Hex-Rays Infra sponsored by goo.gle/ctfsponsorship",
       "analysis_mode": "rules",
       "ai_confidence": null
     },
@@ -2441,7 +2441,7 @@
     {
       "name": "国内赛事报名",
       "status": "ok",
-      "count": 1,
+      "count": 0,
       "detail": "采集成功"
     },
     {
