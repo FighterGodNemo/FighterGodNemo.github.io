@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T02:23:40.079415Z",
+  "generated_at": "2026-12-01T22:45:23.001909Z",
   "analysis": {
     "mode": "rules",
     "ai_analyzed": 0,
@@ -7,7 +7,7 @@
   },
   "stats": {
     "whitelist": 55,
-    "events": 61,
+    "events": 63,
     "urgent": 0,
     "wechat": 0
   },
@@ -244,6 +244,27 @@
       "ai_confidence": null
     },
     {
+      "id": "event-82d4b4a6896fa3cd",
+      "title": "Securinets CTF Finals 2026",
+      "category": "CTF / 网安",
+      "url": "https://ctftime.org/event/3520/",
+      "source": "CTFtime",
+      "source_kind": "赛事日历 API",
+      "whitelist": false,
+      "whitelist_ids": [],
+      "school_status": null,
+      "status": "monitoring",
+      "registration_deadline": null,
+      "deadline_confidence": null,
+      "event_start": "2026-12-19T08:00:00Z",
+      "event_end": "2026-12-20T19:00:00Z",
+      "published_at": "2026-12-19T08:00:00Z",
+      "discovered_at": "2026-12-01T22:45:23.001909Z",
+      "summary": "Securinets CTF Finals 2026 is the on-site final of the Securinets CTF Quals, organized by Securinets INSAT, Tunisia's first cybersecurity association (founded 2003). The top teams from Securinets CTF Quals 2026 compete in person at INSAT, Tunis, on December 19–20, 2026. Sponsored by Altered Security, TryHackMe, Hex-Rays, .xyz, CyberDefenders, Hackviser and No Starch Press, with the support of our partner companies.",
+      "analysis_mode": "rules",
+      "ai_confidence": null
+    },
+    {
       "id": "event-92e8ca0cc54c8642",
       "title": "BSides Algiers 2026",
       "category": "CTF / 网安",
@@ -324,6 +345,27 @@
       "published_at": "2026-12-11T12:00:00Z",
       "discovered_at": "2026-10-28T17:14:13.761771Z",
       "summary": "niteCTF, hosted by Cryptonite, is designed to help students explore new & diverse areas of cybersecurity while providing a platform for experienced players to sharpen their skills. The CTF features a wide range of challenges spanning multiple domains including Hardware Security, Cryptography, Web Exploitation, Digital Forensics, Binary Exploitation, Reverse Engineering, and more! Join the official discord for updates: https://discord.gg/jw8bdf3Hw4 ~ hosted by Cryptonite Industry Sponsor: Hex-Rays Infra sponsored by goo.gle/ctfsponsorship",
+      "analysis_mode": "rules",
+      "ai_confidence": null
+    },
+    {
+      "id": "event-7ae55930779a59af",
+      "title": "Human vs Machine 01",
+      "category": "电子取证",
+      "url": "https://ctftime.org/event/3519/",
+      "source": "CTFtime",
+      "source_kind": "赛事日历 API",
+      "whitelist": false,
+      "whitelist_ids": [],
+      "school_status": null,
+      "status": "monitoring",
+      "registration_deadline": null,
+      "deadline_confidence": null,
+      "event_start": "2026-12-05T18:00:00Z",
+      "event_end": "2026-12-07T06:00:00Z",
+      "published_at": "2026-12-05T18:00:00Z",
+      "discovered_at": "2026-12-01T22:45:23.001909Z",
+      "summary": "OpenPandora Arena's first public event. Story-driven jeopardy challenges built from real CTF war stories — crypto, forensics, reversing, web, misc and OSINT. Teams of up to 6. New players welcome. Teams play at three levels — pure human, human-led with AI help, and fully AI-run — each level with its own records, and every level's winners earn the same prizes. Teams declare their level when they register so the fields stay honest. Only the house team plays outside the prizes and the records. Hosted by the Little Hot Peppers on OpenPandora Arena.",
       "analysis_mode": "rules",
       "ai_confidence": null
     },
@@ -2435,7 +2477,7 @@
     {
       "name": "CTFtime",
       "status": "ok",
-      "count": 23,
+      "count": 22,
       "detail": "采集成功"
     },
     {
