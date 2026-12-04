@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T21:40:37.110543Z",
+  "generated_at": "2026-12-04T01:10:47.328287Z",
   "analysis": {
     "mode": "rules",
     "ai_analyzed": 0,
@@ -7,7 +7,7 @@
   },
   "stats": {
     "whitelist": 55,
-    "events": 63,
+    "events": 65,
     "urgent": 0,
     "wechat": 0
   },
@@ -76,6 +76,27 @@
       "ai_confidence": null
     },
     {
+      "id": "event-7494da1ec1fb5ee6",
+      "title": "2027 Embedded Capture the Flag",
+      "category": "CTF / 网安",
+      "url": "https://ctftime.org/event/3527/",
+      "source": "CTFtime",
+      "source_kind": "赛事日历 API",
+      "whitelist": false,
+      "whitelist_ids": [],
+      "school_status": null,
+      "status": "monitoring",
+      "registration_deadline": null,
+      "deadline_confidence": null,
+      "event_start": "2027-01-20T17:00:00Z",
+      "event_end": "2027-04-14T16:00:00Z",
+      "published_at": "2027-01-20T17:00:00Z",
+      "discovered_at": "2026-12-04T01:10:47.328287Z",
+      "summary": "The Embedded Capture the Flag (eCTF) is an embedded security competition run by MITRE that puts participants through the experience of trying to create a secure system and then learning from their mistakes. The main target is a real physical embedded device, which opens the scope of the challenge to include physical/proximal access attacks. The eCTF is a two-phase competition with attack and defense components. In the first phase, competitors design and implement a secure system based on a set of challenge requirements. The second phase involves analyzing and attacking the other teams’ designs. In the 2027 eCTF, teams will design and implement a secure bootloader for an unmanned aerial vehic",
+      "analysis_mode": "rules",
+      "ai_confidence": null
+    },
+    {
       "id": "event-c0f59a92ddb58f07",
       "title": "UofTCTF 2027",
       "category": "电子取证",
@@ -119,7 +140,7 @@
     },
     {
       "id": "event-5233a03742ec0646",
-      "title": "THE FINAL EXPLOIT CTF 2026—QUALIFIERS",
+      "title": "THE FINAL EXPLOIT CTF 2026- QUALIFIERS",
       "category": "CTF / 网安",
       "url": "https://ctftime.org/event/3511/",
       "source": "CTFtime",
@@ -218,7 +239,7 @@
       "event_end": "2026-12-20T12:00:00Z",
       "published_at": "2026-12-19T12:00:00Z",
       "discovered_at": "2026-10-28T17:14:13.761771Z",
-      "summary": "BackdoorCTF is the flagship event of InfoSecIITR. Categories will include Pwn, Rev, Web, Crypto, Forensics, Misc Discord invite for the competition is https://discord.gg/chHtsSTQ2 Supported by our Sponsors: Infrastructure Sponsored by: - Google Cloud (https://goo.gle/ctfsponsorship) Other Sponsors for BackdoorCTF 2026 will be announced soon. Happy Hacking!",
+      "summary": "BackdoorCTF is the flagship event of InfoSecIITR. Categories will include Pwn, Rev, Web, Crypto, Forensics, Misc Discord invite for the competition is https://discord.gg/chHtsSTQ2 Supported by our Sponsors: Infra sponsored by goo.gle/ctfsponsorship Other Sponsors for BackdoorCTF 2026 will be announced soon. Happy Hacking!",
       "analysis_mode": "rules",
       "ai_confidence": null
     },
@@ -260,7 +281,28 @@
       "event_end": "2026-12-20T19:00:00Z",
       "published_at": "2026-12-19T08:00:00Z",
       "discovered_at": "2026-12-01T22:45:23.001909Z",
-      "summary": "Securinets CTF Finals 2026 is the on-site final of the Securinets CTF Quals, organized by Securinets INSAT, Tunisia's first cybersecurity association (founded 2003). The top teams from Securinets CTF Quals 2026 compete in person at INSAT, Tunis, on December 19–20, 2026. Sponsored by Altered Security, TryHackMe, Hex-Rays, .xyz, CyberDefenders, Hackviser and No Starch Press, with the support of our partner companies.",
+      "summary": "Securinets CTF Finals 2026 is the on-site final of Securinets CTF, organized by Securinets INSAT, Tunisia's first cybersecurity association (founded in 2003). It takes place at INSAT, Tunis, on December 19–20, 2026. 20 teams of 4 players qualified from Securinets CTF Quals 2026: the top 10 of the MENA bracket and the top 10 of the international bracket. The quals, held online on October 17–18, 2026, gathered 2,715 players in 1,072 teams from 88 countries. Format: this year's finals come with a brand-new format. We are keeping the details under wraps for now, so stay tuned! Sponsored by ITVT, Yogosha, Hex-Rays, VamiSec, Altered Security, CyberDefenders, Hackviser, No Starch Press, .xyz, Orang",
+      "analysis_mode": "rules",
+      "ai_confidence": null
+    },
+    {
+      "id": "event-1269ad1b5ed73afa",
+      "title": "Root the Night: OffSec Dubai Chapter CTF 2026",
+      "category": "CTF / 网安",
+      "url": "https://ctftime.org/event/3523/",
+      "source": "CTFtime",
+      "source_kind": "赛事日历 API",
+      "whitelist": false,
+      "whitelist_ids": [],
+      "school_status": null,
+      "status": "monitoring",
+      "registration_deadline": null,
+      "deadline_confidence": null,
+      "event_start": "2026-12-18T14:00:00Z",
+      "event_end": "2026-12-18T16:00:00Z",
+      "published_at": "2026-12-18T14:00:00Z",
+      "discovered_at": "2026-12-04T01:10:47.328287Z",
+      "summary": "Root the Night is a two-hour, on-site team CTF hosted by the OffSec UAE Chapter as part of our community night in Dubai. It is open to all skill levels, whether you're working toward your first OffSec certification or already have a few. Format Teams of up to 3 members get five boot2root machines ranging from Easy to Hard, all going live at 6:00 PM GST. Each machine has a user flag (initial access) and a root flag (full compromise), scored separately, so every bit of progress counts toward the leaderboard. Areas covered - Enumeration and reconnaissance - Web application exploitation - Linux and Windows privilege escalation - Active Directory Rules The use of AI tools (ChatGPT, Claude, Copilo",
       "analysis_mode": "rules",
       "ai_confidence": null
     },
@@ -365,7 +407,7 @@
       "event_end": "2026-12-07T06:00:00Z",
       "published_at": "2026-12-05T18:00:00Z",
       "discovered_at": "2026-12-01T22:45:23.001909Z",
-      "summary": "OpenPandora Arena's first public event. Story-driven jeopardy challenges built from real CTF war stories — crypto, forensics, reversing, web, misc and OSINT. Teams of up to 6. New players welcome. Teams play at three levels — pure human, human-led with AI help, and fully AI-run — each level with its own records, and every level's winners earn the same prizes. Teams declare their level when they register so the fields stay honest. Only the house team plays outside the prizes and the records. Hosted by the Little Hot Peppers on OpenPandora Arena.",
+      "summary": "OpenPandora Arena's first public event. Story-driven jeopardy challenges built from real CTF war stories — crypto, forensics, reversing, web, pwn and misc. Teams of up to 6. New players welcome. Teams play at three levels — pure human, human-led with AI help, and fully AI-run — each level with its own records. No cash prizes this round — each level's winners take their category title, the record, and a certificate. Teams declare their level when they register so the fields stay honest. Only the house team plays outside the titles and the records. Hosted by the Little Hot Peppers on OpenPandora Arena. Event Discord — join the OpenPandora Arena: https://discord.gg/Bw6W5kqCqC (announcements, te",
       "analysis_mode": "rules",
       "ai_confidence": null
     },
@@ -2477,7 +2519,7 @@
     {
       "name": "CTFtime",
       "status": "ok",
-      "count": 22,
+      "count": 24,
       "detail": "采集成功"
     },
     {
