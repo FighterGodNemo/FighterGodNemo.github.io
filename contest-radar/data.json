@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T23:18:36.865941Z",
+  "generated_at": "2026-12-06T13:37:14.735496Z",
   "analysis": {
     "mode": "rules",
     "ai_analyzed": 0,
@@ -260,7 +260,7 @@
       "event_end": "2026-12-20T12:00:00Z",
       "published_at": "2026-12-19T12:00:00Z",
       "discovered_at": "2026-10-28T17:14:13.761771Z",
-      "summary": "BackdoorCTF is the flagship event of InfoSecIITR. Categories will include Pwn, Rev, Web, Crypto, Forensics, Misc Discord invite for the competition is https://discord.gg/chHtsSTQ2 Supported by our Sponsors: Infra sponsored by goo.gle/ctfsponsorship Other Sponsors for BackdoorCTF 2026 will be announced soon. Happy Hacking!",
+      "summary": "BackdoorCTF is the flagship event of InfoSecIITR. Categories will include Pwn, Rev, Web, Crypto, Forensics, Misc Discord invite for the competition is https://discord.gg/chHtsSTQ2 Supported by our Sponsors: Diamond Sponsor: - Exabite (https://exabite.ai/) Platinum Sponsors: - Hex-Rays (https://hex-rays.com/) - Dataflow Security (https://dfsec.com/) - Netlas (https://netlas.io/) - TryHackMe (https://tryhackme.com/) - Knight Squad Academy ( https://knightsquad.academy/ ) Gold Sponsors: - White Knight Labs (https://whiteknightlabs.com/) - Binary Ninja ( https://binary.ninja/ ) - Campfire Security (https://campfiresecurity.dk/) Silver Sponsor: - Altered Security (https://www.alteredsecurity.com/",
       "analysis_mode": "rules",
       "ai_confidence": null
     },
@@ -2540,7 +2540,7 @@
     {
       "name": "CTFtime",
       "status": "ok",
-      "count": 24,
+      "count": 23,
       "detail": "采集成功"
     },
     {
