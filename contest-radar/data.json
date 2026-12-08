@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T08:25:45.628174Z",
+  "generated_at": "2026-12-08T02:12:17.482302Z",
   "analysis": {
     "mode": "rules",
     "ai_analyzed": 0,
@@ -155,7 +155,7 @@
       "event_end": "2027-01-27T04:30:00Z",
       "published_at": "2027-01-26T04:30:00Z",
       "discovered_at": "2026-12-04T13:54:36.723334Z",
-      "summary": "Rawstrix CTF 2027, Republic Day Edition: a free, international, 24-hour online Jeopardy CTF marking India's 78th Republic Day, organised by Rawstrix (RAWSTRIX PRIVATE LIMITED), Ahmedabad, India. Open to players from every country, solo or in teams of up to 4. Categories: web, pwn, crypto, reverse engineering, forensics, OSINT and misc, from entry level to hard. All challenges are written and tested in house and hosted on our own platform, ctf.rawstrix.com, with dynamic scoring. Registration (free): https://rawstrix.com/ctf/ until 24 January 2027, 23:59 IST (18:29 UTC). Only registered players can sign in to the platform. Sponsors: Altered Security (Prize Partner). More sponsors will be liste",
+      "summary": "Rawstrix CTF 2027, Republic Day Edition. A free, international, 24-hour online Jeopardy CTF organised by Rawstrix (RAWSTRIX PRIVATE LIMITED), Ahmedabad, India. Solo or teams of up to 4, open to players from every country. Categories: web, pwn, crypto, reverse, forensics, OSINT, misc, stego, network, mobile, cloud, IoT, AI and web3, from entry level to hard. All challenges are written in house and hosted on our own platform. Partners: Altered Security (Prize Partner) and Code Review Lab (Educational Partner). Registration is free at https://rawstrix.com/ctf/ until 24 January 2027, 23:59 IST. Only registered players can sign in. Rules: https://rawstrix.com/ctf/#rules Contact: contact@rawstrix.",
       "analysis_mode": "rules",
       "ai_confidence": null
     },
@@ -2666,7 +2666,7 @@
     {
       "name": "CTFtime",
       "status": "ok",
-      "count": 29,
+      "count": 27,
       "detail": "采集成功"
     },
     {
