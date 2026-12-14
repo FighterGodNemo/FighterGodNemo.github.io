@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T03:49:47.147943Z",
+  "generated_at": "2026-12-14T21:00:43.117490Z",
   "analysis": {
     "mode": "rules",
     "ai_analyzed": 0,
@@ -7,7 +7,7 @@
   },
   "stats": {
     "whitelist": 55,
-    "events": 72,
+    "events": 75,
     "urgent": 0,
     "wechat": 0
   },
@@ -202,6 +202,27 @@
       "ai_confidence": null
     },
     {
+      "id": "event-4084faca8a56d8dd",
+      "title": "JordanSec CTF 2027",
+      "category": "CTF / 网安",
+      "url": "https://ctftime.org/event/3514/",
+      "source": "CTFtime",
+      "source_kind": "赛事日历 API",
+      "whitelist": false,
+      "whitelist_ids": [],
+      "school_status": null,
+      "status": "monitoring",
+      "registration_deadline": null,
+      "deadline_confidence": null,
+      "event_start": "2027-01-15T12:00:00Z",
+      "event_end": "2027-01-16T12:00:00Z",
+      "published_at": "2027-01-15T12:00:00Z",
+      "discovered_at": "2026-12-14T21:00:43.117490Z",
+      "summary": "JordanSec CTF 2027 | Online Qualifiers Get ready for JordanSec CTF, an international cybersecurity competition organized by JordanSec, Jordan's #1 cybersecurity team. Experience challenging real-world scenarios, realistic attack simulations, and advanced challenges designed to push your skills to the limit. Compete against teams worldwide for massive cash prizes and valuable physical rewards. The top teams from the online qualifiers will advance to the on-site Grand Finals in Jordan. Real Scenarios. Real Challenges. Real Competition. Event Url : https://labs.rsec.uk/events/jordansec-ctf Team website : https://jordansec.org",
+      "analysis_mode": "rules",
+      "ai_confidence": null
+    },
+    {
       "id": "event-c0f59a92ddb58f07",
       "title": "UofTCTF 2027",
       "category": "电子取证",
@@ -219,6 +240,27 @@
       "published_at": "2027-01-09T00:00:00Z",
       "discovered_at": "2026-11-15T06:43:06.204732Z",
       "summary": "UofTCTF 2027 is the annual capture-the-flag competition organized by the UofTCTF team. This year’s event will take place online from January 8, 2027, at 7:00 PM EST to January 10, 2027, at 7:00 PM EST. It will be a jeopardy-style CTF with classic categories like web, pwn, crypto, rev, forensics, and misc. Join the event discord server: https://discord.gg/4mQP8Tk3JE Infra sponsored by goo.gle/ctfsponsorship",
+      "analysis_mode": "rules",
+      "ai_confidence": null
+    },
+    {
+      "id": "event-4d40475cfcfc337c",
+      "title": "BearcatCTF 2027",
+      "category": "CTF / 网安",
+      "url": "https://ctftime.org/event/3542/",
+      "source": "CTFtime",
+      "source_kind": "赛事日历 API",
+      "whitelist": false,
+      "whitelist_ids": [],
+      "school_status": null,
+      "status": "monitoring",
+      "registration_deadline": null,
+      "deadline_confidence": null,
+      "event_start": "2027-01-06T17:00:00Z",
+      "event_end": "2027-01-07T17:00:00Z",
+      "published_at": "2027-01-06T17:00:00Z",
+      "discovered_at": "2026-12-14T21:00:43.117490Z",
+      "summary": "This is Cyber@UC's fourth year running this cybersecurity CTF competition and we are excited for what is planned this year. We have a range of challenges suitable for all skill levels. We encourage beginners as well as hardcore competitors to participate. The event is held online, but you can choose to participate in-person as well, there will be prizes only for those participating in person. See our site for more information..",
       "analysis_mode": "rules",
       "ai_confidence": null
     },
@@ -324,6 +366,27 @@
       "published_at": "2026-12-26T01:00:00Z",
       "discovered_at": "2026-11-17T13:32:48.421869Z",
       "summary": "After coming together with an amazing run in 2026, the team at idktheflag is excited to announce our first, end of year CTF! Categories will include Crypto, Pwn, Rev, Forensics, OSINT and NOT Web (maybe)! We've taken a lot of care to ensure each challenge we put out is original and not slopped with AI. Likewise, we will take a stance against fully autonomous teams in the interest of promoting human ingenuity and creativity. No team size limit.",
+      "analysis_mode": "rules",
+      "ai_confidence": null
+    },
+    {
+      "id": "event-b7f2925e9336b449",
+      "title": "Synchrony Infosec University Hackathon 2026",
+      "category": "综合竞赛",
+      "url": "https://ctftime.org/event/3537/",
+      "source": "CTFtime",
+      "source_kind": "赛事日历 API",
+      "whitelist": false,
+      "whitelist_ids": [],
+      "school_status": null,
+      "status": "monitoring",
+      "registration_deadline": null,
+      "deadline_confidence": null,
+      "event_start": "2026-12-20T00:00:00Z",
+      "event_end": "2027-01-03T00:00:00Z",
+      "published_at": "2026-12-20T00:00:00Z",
+      "discovered_at": "2026-12-14T21:00:43.117490Z",
+      "summary": "We are excited to announce the return of the Infosec University Hackathon 2026, hosted by Synchrony. At Synchrony, we are dedicated to empowering the next generation of cybersecurity professionals and this hackathon is your gateway to step into that future & compete with the best, and win 5+ Lakhs. You could also get an opportunity to intern with Synchrony, with a chance to transition into a full-time role. ⏳ Last Date to Register: 18 December 2026 Qualifier Round: 20 December 2026 Grand Finale: 03 January 2027",
       "analysis_mode": "rules",
       "ai_confidence": null
     },
@@ -2666,7 +2729,7 @@
     {
       "name": "CTFtime",
       "status": "ok",
-      "count": 25,
+      "count": 27,
       "detail": "采集成功"
     },
     {
