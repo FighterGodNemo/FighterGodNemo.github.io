@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T19:37:24.860658Z",
+  "generated_at": "2026-12-16T21:10:16.790777Z",
   "analysis": {
     "mode": "rules",
     "ai_analyzed": 0,
@@ -7,7 +7,7 @@
   },
   "stats": {
     "whitelist": 55,
-    "events": 75,
+    "events": 78,
     "urgent": 0,
     "wechat": 0
   },
@@ -181,6 +181,27 @@
       "ai_confidence": null
     },
     {
+      "id": "event-a28d74fd59b44d95",
+      "title": "QUESTCON CTF 2027",
+      "category": "电子取证",
+      "url": "https://ctftime.org/event/3545/",
+      "source": "CTFtime",
+      "source_kind": "赛事日历 API",
+      "whitelist": false,
+      "whitelist_ids": [],
+      "school_status": null,
+      "status": "monitoring",
+      "registration_deadline": null,
+      "deadline_confidence": null,
+      "event_start": "2027-01-23T04:30:00Z",
+      "event_end": "2027-01-24T04:30:00Z",
+      "published_at": "2027-01-23T04:30:00Z",
+      "discovered_at": "2026-12-16T21:10:16.790777Z",
+      "summary": "ENTER THE QUEST. MASTER THE DIGITAL FRONTIER. QUESTCON CTF 2027 is a 24-hour international online Jeopardy-style Capture The Flag competition organized by the OWASP Student Chapter, PCCoE, Pune, India. The competition is open to cybersecurity enthusiasts worldwide, from beginners to experienced players. EVENT DETAILS - Start: 23 January 2027, 10:00 AM IST (04:30 UTC) - End: 24 January 2027, 10:00 AM IST (04:30 UTC) - Duration: 24 hours - Format: Jeopardy - Mode: Online - Team Size: 1–5 members - Registration Deadline: 22 January 2027 CHALLENGE CATEGORIES - Web Security - Cryptography - Digital Forensics - Reverse Engineering - Binary Exploitation - OSINT - Steganography - AI Security - Misce",
+      "analysis_mode": "rules",
+      "ai_confidence": null
+    },
+    {
       "id": "event-7494da1ec1fb5ee6",
       "title": "2027 Embedded Capture the Flag",
       "category": "CTF / 网安",
@@ -198,6 +219,27 @@
       "published_at": "2027-01-20T17:00:00Z",
       "discovered_at": "2026-12-04T01:10:47.328287Z",
       "summary": "The Embedded Capture the Flag (eCTF) is an embedded security competition run by MITRE that puts participants through the experience of trying to create a secure system and then learning from their mistakes. The main target is a real physical embedded device, which opens the scope of the challenge to include physical/proximal access attacks. The eCTF is a two-phase competition with attack and defense components. In the first phase, competitors design and implement a secure system based on a set of challenge requirements. The second phase involves analyzing and attacking the other teams’ designs. In the 2027 eCTF, teams will design and implement a secure bootloader for an unmanned aerial vehic",
+      "analysis_mode": "rules",
+      "ai_confidence": null
+    },
+    {
+      "id": "event-61c0500867d2df34",
+      "title": "Entropy CTF",
+      "category": "电子取证",
+      "url": "https://ctftime.org/event/3544/",
+      "source": "CTFtime",
+      "source_kind": "赛事日历 API",
+      "whitelist": false,
+      "whitelist_ids": [],
+      "school_status": null,
+      "status": "monitoring",
+      "registration_deadline": null,
+      "deadline_confidence": null,
+      "event_start": "2027-01-16T12:00:00Z",
+      "event_end": "2027-01-17T12:00:00Z",
+      "published_at": "2027-01-16T12:00:00Z",
+      "discovered_at": "2026-12-16T21:10:16.790777Z",
+      "summary": "Entropy CTF is a Jeopardy-style, team-based Capture The Flag competition organized by Rare Byte Hub. It features challenges in web exploitation, cryptography, reverse engineering, forensics, miscellaneous and more, with difficulty levels ranging from beginner-friendly to advanced, so players of every skill level can take part.",
       "analysis_mode": "rules",
       "ai_confidence": null
     },
@@ -366,6 +408,27 @@
       "published_at": "2026-12-26T01:00:00Z",
       "discovered_at": "2026-11-17T13:32:48.421869Z",
       "summary": "After coming together with an amazing run in 2026, the team at idktheflag is excited to announce our first, end of year CTF! Categories will include Crypto, Pwn, Rev, Forensics, OSINT and NOT Web (maybe)! We've taken a lot of care to ensure each challenge we put out is original and not slopped with AI. Likewise, we will take a stance against fully autonomous teams in the interest of promoting human ingenuity and creativity. No team size limit.",
+      "analysis_mode": "rules",
+      "ai_confidence": null
+    },
+    {
+      "id": "event-45933afaeef71b37",
+      "title": "Sherlock'd CTF 2026 Qualifiers",
+      "category": "CTF / 网安",
+      "url": "https://ctftime.org/event/3543/",
+      "source": "CTFtime",
+      "source_kind": "赛事日历 API",
+      "whitelist": false,
+      "whitelist_ids": [],
+      "school_status": null,
+      "status": "monitoring",
+      "registration_deadline": null,
+      "deadline_confidence": null,
+      "event_start": "2026-12-20T04:30:00Z",
+      "event_end": "2026-12-20T16:30:00Z",
+      "published_at": "2026-12-20T04:30:00Z",
+      "discovered_at": "2026-12-16T21:10:16.790777Z",
+      "summary": "Google Developer Groups On Campus RVCE presents Sherlock'd, a mystery themed Capture The Flag (CTF) challenge where every flag is a piece of evidence and every challenge is a lead waiting to be followed. Team size: 1-3 members Sherlock'd will be conducted in two rounds: Round 1: Online Qualifier: Date: 20 December 2026 Timings: 10 AM - 10 PM IST (UTC: 4:30 AM - 4:30 PM) Participants will compete online through a series of cybersecurity challenges. At the end of Round 1, the top 50 teams will qualify for the final round. Round 2: Offline Finale: Date: 30 January 2027 Venue: RV College of Engineering, Bengaluru Gather your team, sharpen your skills, and get ready to crack the case. \"The game i",
       "analysis_mode": "rules",
       "ai_confidence": null
     },
@@ -2729,7 +2792,7 @@
     {
       "name": "CTFtime",
       "status": "ok",
-      "count": 23,
+      "count": 25,
       "detail": "采集成功"
     },
     {
