@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T20:35:12.300155Z",
+  "generated_at": "2026-12-19T19:52:33.094793Z",
   "analysis": {
     "mode": "rules",
     "ai_analyzed": 0,
@@ -7,7 +7,7 @@
   },
   "stats": {
     "whitelist": 55,
-    "events": 81,
+    "events": 84,
     "urgent": 0,
     "wechat": 0
   },
@@ -244,6 +244,27 @@
       "ai_confidence": null
     },
     {
+      "id": "event-b0acaeef01bb7a78",
+      "title": "Black Owl 2027 - Parcours initié",
+      "category": "电子取证",
+      "url": "https://ctftime.org/event/3546/",
+      "source": "CTFtime",
+      "source_kind": "赛事日历 API",
+      "whitelist": false,
+      "whitelist_ids": [],
+      "school_status": null,
+      "status": "monitoring",
+      "registration_deadline": null,
+      "deadline_confidence": null,
+      "event_start": "2027-01-16T12:30:00Z",
+      "event_end": "2027-01-16T16:30:00Z",
+      "published_at": "2027-01-16T12:30:00Z",
+      "discovered_at": "2026-12-19T19:52:33.094793Z",
+      "summary": "Black Owl is a 4-hour onsite Jeopardy CTF organized by Polybreach, the cybersecurity student association of Polytech Dijon (France). The 2027 edition is the third one and welcomes 250 players in teams of 4. Two tracks are available: Beginner and Advanced. Challenges cover web, crypto, forensics, reverse engineering, pwn and, new this year, a dedicated hardware category with its own prize. The competition runs on the Root-Me PRO platform. The day starts with talks in the morning, followed by the CTF from 13:30 to 17:30 (Paris time). The scoreboard is anonymized and frozen during the last hour, then revealed at the closing ceremony. Participation is onsite only, in Dijon. Registration is per t",
+      "analysis_mode": "rules",
+      "ai_confidence": null
+    },
+    {
       "id": "event-61c0500867d2df34",
       "title": "Entropy CTF",
       "category": "电子取证",
@@ -370,6 +391,27 @@
       "ai_confidence": null
     },
     {
+      "id": "event-1e19848ebe3e9aff",
+      "title": "AutoReply CTF 2026",
+      "category": "电子取证",
+      "url": "https://ctftime.org/event/3547/",
+      "source": "CTFtime",
+      "source_kind": "赛事日历 API",
+      "whitelist": false,
+      "whitelist_ids": [],
+      "school_status": null,
+      "status": "monitoring",
+      "registration_deadline": null,
+      "deadline_confidence": null,
+      "event_start": "2026-12-28T09:00:00Z",
+      "event_end": "2026-12-29T09:00:00Z",
+      "published_at": "2026-12-28T09:00:00Z",
+      "discovered_at": "2026-12-19T19:52:33.094793Z",
+      "summary": "# AutoReply CTF 2026 AutoReply CTF is a 24 - hour Jeopardy-style cybersecurity competition designed to challenge participants' technical skills, creativity, and problem-solving abilities through a variety of engaging challenges. **Challenge Categories:** - Web Exploitation - Digital Forensics (DFIR) - Reverse Engineering - Binary Exploitation (Pwn) - Cryptography - OSINT - Steganography - Miscellaneous **Competition Schedule:** - **Date:** December 28, 2026 - **Start Time:** 12:00 PM (GMT+3) - **End Time:** December 29, 2026 12:00 PM (GMT+3) - **Duration:** 24 Hours **Our Sponsors:** - SkillBit Academy - Knight Squad Academy - XYZ Special thanks to our sponsors for supporting AutoReply CTF 2",
+      "analysis_mode": "rules",
+      "ai_confidence": null
+    },
+    {
       "id": "event-343ddd7fa74e7978",
       "title": "pothloe CTF 2026",
       "category": "CTF / 网安",
@@ -408,6 +450,27 @@
       "published_at": "2026-12-27T14:00:00Z",
       "discovered_at": "2026-10-28T17:14:13.761771Z",
       "summary": "ASIS CTF Finals 2026",
+      "analysis_mode": "rules",
+      "ai_confidence": null
+    },
+    {
+      "id": "event-323410433a214345",
+      "title": "BYPASS CTF 2026–27 Qualifiers",
+      "category": "电子取证",
+      "url": "https://ctftime.org/event/3548/",
+      "source": "CTFtime",
+      "source_kind": "赛事日历 API",
+      "whitelist": false,
+      "whitelist_ids": [],
+      "school_status": null,
+      "status": "monitoring",
+      "registration_deadline": null,
+      "deadline_confidence": null,
+      "event_start": "2026-12-26T05:00:00Z",
+      "event_end": "2026-12-27T17:00:00Z",
+      "published_at": "2026-12-26T05:00:00Z",
+      "discovered_at": "2026-12-19T19:52:33.094793Z",
+      "summary": "BYPASS CTF 2026–27 is a cybersecurity Capture the Flag competition hosted by Army Institute of Technology (AIT), Pune, India. Round 1: Online qualifier — 36 hours, 26–27 December 2026. Worldwide online participation for solo competitors or teams of up to two. Jeopardy-style categories include web security, cryptography, digital forensics, steganography, reverse engineering, OSINT and miscellaneous challenges. The top 30 teams qualify for the onsite grand finale at AIT Pune, on 23–24 January 2027, featuring workshops, networking and a live CTF competition. The published team guidelines require college students with a valid college ID; inter-college and inter-specialization teams are permitted",
       "analysis_mode": "rules",
       "ai_confidence": null
     },
@@ -2855,7 +2918,7 @@
     {
       "name": "CTFtime",
       "status": "ok",
-      "count": 27,
+      "count": 30,
       "detail": "采集成功"
     },
     {
