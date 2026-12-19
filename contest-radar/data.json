@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T19:52:33.094793Z",
+  "generated_at": "2026-12-19T23:08:04.288330Z",
   "analysis": {
     "mode": "rules",
     "ai_analyzed": 0,
@@ -7,7 +7,7 @@
   },
   "stats": {
     "whitelist": 55,
-    "events": 84,
+    "events": 88,
     "urgent": 0,
     "wechat": 0
   },
@@ -76,6 +76,27 @@
       "ai_confidence": null
     },
     {
+      "id": "event-b6dedf66778476a0",
+      "title": "HackDay 2027 - Finale",
+      "category": "综合竞赛",
+      "url": "https://ctftime.org/event/3539/",
+      "source": "CTFtime",
+      "source_kind": "赛事日历 API",
+      "whitelist": false,
+      "whitelist_ids": [],
+      "school_status": null,
+      "status": "monitoring",
+      "registration_deadline": null,
+      "deadline_confidence": null,
+      "event_start": "2027-03-12T19:00:00Z",
+      "event_end": "2027-03-13T19:00:00Z",
+      "published_at": "2027-03-12T19:00:00Z",
+      "discovered_at": "2026-12-19T23:08:04.288330Z",
+      "summary": "On-site final of HackDay 2027, for the 25 best teams of the online qualifications (29-31 January 2027). Venue: ESIEE Paris, 2 boulevard Blaise Pascal, 93160 Noisy-le-Grand, France. Dates: from Friday 12 March 2027, 20:00, to Saturday 13 March 2027, 20:00 (Paris time). Talks by our partners, job and internship meetings, and prizes worth €7,000 for the finalists, including cash prizes and professional certifications. Join our Discord: https://discord.gg/Wq6qsWnFfA",
+      "analysis_mode": "rules",
+      "ai_confidence": null
+    },
+    {
       "id": "event-75ca5fe9332d836f",
       "title": "EHAX CTF 2027",
       "category": "电子取证",
@@ -118,6 +139,27 @@
       "ai_confidence": null
     },
     {
+      "id": "event-eea9ad30af53f54f",
+      "title": "GCC CTF 2027",
+      "category": "电子取证",
+      "url": "https://ctftime.org/event/3550/",
+      "source": "CTFtime",
+      "source_kind": "赛事日历 API",
+      "whitelist": false,
+      "whitelist_ids": [],
+      "school_status": null,
+      "status": "monitoring",
+      "registration_deadline": null,
+      "deadline_confidence": null,
+      "event_start": "2027-02-20T20:00:00Z",
+      "event_end": "2027-02-21T06:00:00Z",
+      "published_at": "2027-02-20T20:00:00Z",
+      "discovered_at": "2026-12-19T23:08:04.288330Z",
+      "summary": "Le GCC CTF est de retour en 2027 dans un format en présentiel où l'IA est interdite. Par équipe de 5, résolvez des challenges dans les catégories suivantes : Crypto, Forensic, Misc, OSINT, Reverse, Pentest (AD & Linux), Pwn, Web.",
+      "analysis_mode": "rules",
+      "ai_confidence": null
+    },
+    {
       "id": "event-f0712ad60c5db126",
       "title": "LA CTF 2027",
       "category": "CTF / 网安",
@@ -156,6 +198,27 @@
       "published_at": "2027-02-05T06:30:00Z",
       "discovered_at": "2026-12-06T22:49:06.451054Z",
       "summary": "BITSCTF {2027} is our annual CTF competition organized by BITSkrieg from BITS Goa, India. This flagship event of our annual tech festival, Quark, caters to all skill levels. The event will be fully online without needing to participate offline in any way or form. Challenge authors and core members of BITSkrieg would be forbidden to participate. Details: - Date: February 5-7, 2027 - Time: 12:00 IST (Feb 5) to 12:00 IST (Feb 7) - Duration: 48 hours Categories include all the generic CTF categories, with possibilities of out-of-the-box new challenges (depends on the time we get to make stuff). Key Rules: 1. No Maximum team size 2. Dynamic scoring system 3. Official communication via Discord 4. ",
+      "analysis_mode": "rules",
+      "ai_confidence": null
+    },
+    {
+      "id": "event-156f3acfe81e9329",
+      "title": "HackDay 2027 - Qualifications",
+      "category": "电子取证",
+      "url": "https://ctftime.org/event/3538/",
+      "source": "CTFtime",
+      "source_kind": "赛事日历 API",
+      "whitelist": false,
+      "whitelist_ids": [],
+      "school_status": null,
+      "status": "monitoring",
+      "registration_deadline": null,
+      "deadline_confidence": null,
+      "event_start": "2027-01-29T19:00:00Z",
+      "event_end": "2027-01-31T19:00:00Z",
+      "published_at": "2027-01-29T19:00:00Z",
+      "discovered_at": "2026-12-19T23:08:04.288330Z",
+      "summary": "Heads up: the CTF starts at 20:00 Paris time (19:00 UTC). Join our Discord: https://discord.gg/Wq6qsWnFfA HackDay is a French cybersecurity CTF for students, organised for the 6th year by ESIEESPACE, the student association of ESIEE Paris. Online qualifications: from Friday 29 January 2027, 20:00, to Sunday 31 January 2027, 20:00 (Paris time). Registration opens soon on https://hackday.fr/ The 25 best teams will be invited to the on-site final at ESIEE Paris (Noisy-le-Grand, France) on 12-13 March 2027. Categories: Crypto, Forensics, Hardware, Web, Pwn, Reverse, Steganography, OSINT and more. Prizes worth €7,000 for the finalists, including cash prizes and professional certifications.",
       "analysis_mode": "rules",
       "ai_confidence": null
     },
@@ -303,6 +366,27 @@
       "published_at": "2027-01-15T12:00:00Z",
       "discovered_at": "2026-12-14T21:00:43.117490Z",
       "summary": "JordanSec CTF 2027 | Online Qualifiers Get ready for JordanSec CTF, an international cybersecurity competition organized by JordanSec, Jordan's #1 cybersecurity team. Experience challenging real-world scenarios, realistic attack simulations, and advanced challenges designed to push your skills to the limit. Compete against teams worldwide for massive cash prizes and valuable physical rewards. The top teams from the online qualifiers will advance to the on-site Grand Finals in Jordan. Real Scenarios. Real Challenges. Real Competition. Event Url : https://labs.rsec.uk/events/jordansec-ctf Team website : https://jordansec.org",
+      "analysis_mode": "rules",
+      "ai_confidence": null
+    },
+    {
+      "id": "event-c987926cb0f3efba",
+      "title": "New Year CTF 2027",
+      "category": "电子取证",
+      "url": "https://ctftime.org/event/3549/",
+      "source": "CTFtime",
+      "source_kind": "赛事日历 API",
+      "whitelist": false,
+      "whitelist_ids": [],
+      "school_status": null,
+      "status": "monitoring",
+      "registration_deadline": null,
+      "deadline_confidence": null,
+      "event_start": "2027-01-09T09:00:00Z",
+      "event_end": "2027-01-10T09:00:00Z",
+      "published_at": "2027-01-09T09:00:00Z",
+      "discovered_at": "2026-12-19T23:08:04.288330Z",
+      "summary": "The New Year's CTF 2027, organized by the Beavers0 team from Grodno State University in Belarus, is a competition that has already become a tradition for many. This year, for the first time, the competition will consist of two stages: the Jeopardy CTF (qualifying stage) and an offline incident response competition (final stage). The qualifying stage will include: Cryptography, Web, Reverse, OSINT, Forensics, Steganography and PWN. Teams of 1 to 5 people are eligible to participate. Please register at our website http://ctf-spcs.mf.grsu.by (Registration deadline: 10 Jan 2026)",
       "analysis_mode": "rules",
       "ai_confidence": null
     },
@@ -2918,7 +3002,7 @@
     {
       "name": "CTFtime",
       "status": "ok",
-      "count": 30,
+      "count": 34,
       "detail": "采集成功"
     },
     {
