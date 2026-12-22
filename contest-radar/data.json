@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T17:57:39.756825Z",
+  "generated_at": "2026-12-22T02:11:29.245480Z",
   "analysis": {
     "mode": "rules",
     "ai_analyzed": 0,
@@ -491,7 +491,7 @@
       "event_end": "2026-12-29T09:00:00Z",
       "published_at": "2026-12-28T09:00:00Z",
       "discovered_at": "2026-12-19T19:52:33.094793Z",
-      "summary": "# AutoReply CTF 2026 AutoReply CTF is a 24 - hour Jeopardy-style cybersecurity competition designed to challenge participants' technical skills, creativity, and problem-solving abilities through a variety of engaging challenges. **Challenge Categories:** - Web Exploitation - Digital Forensics (DFIR) - Reverse Engineering - Binary Exploitation (Pwn) - Cryptography - OSINT - Steganography - Miscellaneous **Competition Schedule:** - **Date:** December 28, 2026 - **Start Time:** 12:00 PM (GMT+3) - **End Time:** December 29, 2026 12:00 PM (GMT+3) - **Duration:** 24 Hours **Our Sponsors:** - SkillBit Academy - Knight Squad Academy - XYZ Special thanks to our sponsors for supporting AutoReply CTF 2",
+      "summary": "# AutoReply CTF 2026 AutoReply CTF is a 24 - hour Jeopardy-style cybersecurity competition designed to challenge participants' technical skills, creativity, and problem-solving abilities through a variety of engaging challenges. **Challenge Categories:** - Web Exploitation - Digital Forensics (DFIR) - Reverse Engineering - Binary Exploitation (Pwn) - Cryptography - OSINT - Steganography - Miscellaneous **Competition Schedule:** - **Date:** December 28, 2026 - **Start Time:** 12:00 PM (GMT+3) - **End Time:** December 29, 2026 12:00 PM (GMT+3) - **Duration:** 24 Hours Get ready to hack, investigate, decode, and conquer the leaderboard. Infra sponsored by goo.gle/ctfsponsorship **Happy Hacking ",
       "analysis_mode": "rules",
       "ai_confidence": null
     },
