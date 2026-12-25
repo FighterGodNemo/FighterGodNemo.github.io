@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T11:37:03.158589Z",
+  "generated_at": "2026-12-25T18:46:06.262276Z",
   "analysis": {
     "mode": "rules",
     "ai_analyzed": 0,
@@ -7,7 +7,7 @@
   },
   "stats": {
     "whitelist": 55,
-    "events": 94,
+    "events": 97,
     "urgent": 0,
     "wechat": 0
   },
@@ -51,6 +51,27 @@
       "published_at": "2027-07-02T15:00:00Z",
       "discovered_at": "2026-12-18T20:35:12.300155Z",
       "summary": "OmniCTF 2027 Qualifiers is a 48 hour international online cybersecurity competition introducing a hybrid competitive format combining traditional cybersecurity challenges with King of the Hill (KOTH), Open-Ended King of the Hill (OEKOTH) and Jeopardy. Unlike conventional CTF competitions, OEKOTH challenges introduce open-ended objectives where the optimal solution, execution time, solution length, or computational complexity is not known in advance. Participants must continuously develop, refine, and optimize their approaches to outperform competing teams. Finding a valid solution is only the beginning. The top 9 Romanian teams and top 3 international teams will advance to the onsite OmniCTF",
+      "analysis_mode": "rules",
+      "ai_confidence": null
+    },
+    {
+      "id": "event-0f5828885f6cce3f",
+      "title": "VolgaCTF 2027 Qualifier",
+      "category": "CTF / 网安",
+      "url": "https://ctftime.org/event/3565/",
+      "source": "CTFtime",
+      "source_kind": "赛事日历 API",
+      "whitelist": false,
+      "whitelist_ids": [],
+      "school_status": null,
+      "status": "monitoring",
+      "registration_deadline": null,
+      "deadline_confidence": null,
+      "event_start": "2027-03-27T13:00:00Z",
+      "event_end": "2027-03-28T13:00:00Z",
+      "published_at": "2027-03-27T13:00:00Z",
+      "discovered_at": "2026-12-25T18:46:06.262276Z",
+      "summary": "VolgaCTF is an international interuniversity cybersecurity competition organised by a group of IT enthusiasts in collaboration with the Institute of Informatics, Mathematics and Electronics of Samara University. VolgaCTF 2027 Qualifier is an online competition. Top teams will be invited to participate in VolgaCTF 2027 Final, which will be held in Samara, Russia on September 13-17. Sign-up will be opened on March 1st.",
       "analysis_mode": "rules",
       "ai_confidence": null
     },
@@ -223,6 +244,27 @@
       "ai_confidence": null
     },
     {
+      "id": "event-ba07ffe3d36d9ead",
+      "title": "HackYCTF 2027",
+      "category": "CTF / 网安",
+      "url": "https://ctftime.org/event/3563/",
+      "source": "CTFtime",
+      "source_kind": "赛事日历 API",
+      "whitelist": false,
+      "whitelist_ids": [],
+      "school_status": null,
+      "status": "monitoring",
+      "registration_deadline": null,
+      "deadline_confidence": null,
+      "event_start": "2027-02-20T01:00:00Z",
+      "event_end": "2027-02-21T01:00:00Z",
+      "published_at": "2027-02-20T01:00:00Z",
+      "discovered_at": "2026-12-25T18:46:06.262276Z",
+      "summary": "HackYCTF is not a beginner friendly CTF. It is designed for experienced & skilled players to enhance their skills. As so, AI/LLMs of any kind is banned with our own anti-cheat measures, and any decision (e.g. bans) from the organiser is final. There are a few easy challenges to get you started, but most of the board is medium, hard and insane challenges. Divisions High School is for current year high-school students in Australia and New Zealand. Register with your school email address. Accounts without a school email will be moved to Open. Open is for everyone else. Difficulty 3 easy, 11 medium, 13 hard, and 3 insane challenges. Challenges may relate to recent public CVEs. Categories Web, cr",
+      "analysis_mode": "rules",
+      "ai_confidence": null
+    },
+    {
       "id": "event-ff4d0949779f9df2",
       "title": "B3alth Cyber Warfare 2027",
       "category": "CTF / 网安",
@@ -345,6 +387,27 @@
       "published_at": "2027-01-23T04:30:00Z",
       "discovered_at": "2026-12-16T21:10:16.790777Z",
       "summary": "ENTER THE QUEST. MASTER THE DIGITAL FRONTIER. QUESTCON CTF 2027 is a 24-hour international online Jeopardy-style Capture The Flag competition organized by the OWASP Student Chapter, PCCoE, Pune, India. The competition is open to cybersecurity enthusiasts worldwide, from beginners to experienced players. EVENT DETAILS - Start: 23 January 2027, 10:00 AM IST (04:30 UTC) - End: 24 January 2027, 10:00 AM IST (04:30 UTC) - Duration: 24 hours - Format: Jeopardy - Mode: Online - Team Size: 1–5 members - Registration Deadline: 22 January 2027 CHALLENGE CATEGORIES - Web Security - Cryptography - Digital Forensics - Reverse Engineering - Binary Exploitation - OSINT - Steganography - AI Security - Misce",
+      "analysis_mode": "rules",
+      "ai_confidence": null
+    },
+    {
+      "id": "event-0f15b88ed315a232",
+      "title": "LNMHACKS CTF 2027",
+      "category": "电子取证",
+      "url": "https://ctftime.org/event/3496/",
+      "source": "CTFtime",
+      "source_kind": "赛事日历 API",
+      "whitelist": false,
+      "whitelist_ids": [],
+      "school_status": null,
+      "status": "monitoring",
+      "registration_deadline": null,
+      "deadline_confidence": null,
+      "event_start": "2027-01-22T00:00:00Z",
+      "event_end": "2027-01-24T00:00:00Z",
+      "published_at": "2027-01-22T00:00:00Z",
+      "discovered_at": "2026-12-25T18:46:06.262276Z",
+      "summary": "LNMHacks CTF is a Capture The Flag cybersecurity competition organized as part of LNMHacks, bringing together cybersecurity enthusiasts, ethical hackers, and aspiring security researchers to test their skills through hands-on challenges. The competition will feature challenges across multiple domains, including Web Exploitation, Binary Exploitation (Pwn), Reverse Engineering, Cryptography, Digital Forensics, OSINT, and Miscellaneous. We will also introduce Web3 and Blockchain Security challenges, giving participants an opportunity to explore emerging vulnerabilities and security concepts in decentralized technologies. Whether you're a beginner exploring cybersecurity or an experienced CTF pl",
       "analysis_mode": "rules",
       "ai_confidence": null
     },
@@ -3128,7 +3191,7 @@
     {
       "name": "CTFtime",
       "status": "ok",
-      "count": 32,
+      "count": 35,
       "detail": "采集成功"
     },
     {
