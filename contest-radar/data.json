@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T00:19:41.001625Z",
+  "generated_at": "2026-12-25T11:37:03.158589Z",
   "analysis": {
     "mode": "rules",
     "ai_analyzed": 0,
@@ -491,7 +491,7 @@
       "event_end": "2027-01-11T00:00:00Z",
       "published_at": "2027-01-09T00:00:00Z",
       "discovered_at": "2026-11-15T06:43:06.204732Z",
-      "summary": "UofTCTF 2027 is the annual capture-the-flag competition organized by the UofTCTF team. This year’s event will take place online from January 8, 2027, at 7:00 PM EST to January 10, 2027, at 7:00 PM EST. It will be a jeopardy-style CTF with classic categories like web, pwn, crypto, rev, forensics, and misc. LLM assistance will not be allowed. Join the event discord server: https://discord.gg/4mQP8Tk3JE Infra sponsored by goo.gle/ctfsponsorship",
+      "summary": "UofTCTF 2027 is the annual capture-the-flag competition organized by the UofTCTF team. This year’s event will take place online from January 8, 2027, at 7:00 PM EST to January 10, 2027, at 7:00 PM EST. It will be a jeopardy-style CTF with classic categories like web, pwn, crypto, rev, forensics, and misc. LLM assistance will not be allowed. Join the event discord server: https://discord.gg/4mQP8Tk3JE Thank you to our generous sponsors, without whom we could not run this event: Dataflow Security (dfsec) is a pioneering firm specializing in vulnerability research and exploit development. We are pleased to welcome dfsec back as a Gold Sponsor of UofTCTF 2027, supporting us for the third year in",
       "analysis_mode": "rules",
       "ai_confidence": null
     },
