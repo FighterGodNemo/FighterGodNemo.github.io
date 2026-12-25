@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T18:51:16.533241Z",
+  "generated_at": "2026-12-25T00:19:41.001625Z",
   "analysis": {
     "mode": "rules",
     "ai_analyzed": 0,
@@ -554,13 +554,13 @@
       "event_end": "2026-12-31T13:00:00Z",
       "published_at": "2026-12-30T13:00:00Z",
       "discovered_at": "2026-12-24T18:51:16.533241Z",
-      "summary": "REDROOM is a 21-hour, on-site, team-based cybersecurity competition held on 30–31 January 2027 at Annexe ISITCom, Hammam Sousse, Tunisia. Teams of three participants compete through offensive and defensive cybersecurity challenges. The competition features Attack & Defence, where teams protect their own server instances while attacking opponents' infrastructure, and King of the Hill, where teams compete to gain and maintain control of a shared machine. Additional activities include an Escape Room and an Alternate Reality Game (ARG), involving technical challenges, investigation and problem-solving. The competition is organized by Securinets ISITCom. Sponsors and partners: [Add confirmed spon",
+      "summary": "REDROOM is a 21-hour, on-site, team-based cybersecurity competition held on 30–31 January 2027 at Annexe ISITCom, Hammam Sousse, Tunisia. Teams of three participants compete through offensive and defensive cybersecurity challenges. The competition features Attack & Defence, where teams protect their own server instances while attacking opponents' infrastructure, and King of the Hill, where teams compete to gain and maintain control of a shared machine. Additional activities include an Escape Room and an Alternate Reality Game (ARG), involving technical challenges, investigation and problem-solving. The competition is organized by Securinets ISITCom.",
       "analysis_mode": "rules",
       "ai_confidence": null
     },
     {
       "id": "event-5233a03742ec0646",
-      "title": "THE FINAL EXPLOIT CTF 2026- QUALIFIERS",
+      "title": "THE FINAL EXPLOIT CTF 2026- QUALIFIERS $5M in prizes",
       "category": "CTF / 网安",
       "url": "https://ctftime.org/event/3511/",
       "source": "CTFtime",
@@ -665,7 +665,7 @@
     },
     {
       "id": "event-18d175b73694836d",
-      "title": "idktheCTF 2026",
+      "title": "idktheCTF 2026 [$40,000 in prizes!]",
       "category": "电子取证",
       "url": "https://ctftime.org/event/3429/",
       "source": "CTFtime",
