@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T12:41:47.867545Z",
+  "generated_at": "2026-12-30T06:41:56.313270Z",
   "analysis": {
     "mode": "rules",
     "ai_analyzed": 0,
@@ -260,7 +260,7 @@
       "event_end": "2027-02-21T01:00:00Z",
       "published_at": "2027-02-20T01:00:00Z",
       "discovered_at": "2026-12-25T18:46:06.262276Z",
-      "summary": "HackYCTF is not a beginner friendly CTF. It is designed for experienced & skilled players to enhance their skills. As so, AI/LLMs of any kind is banned with our own anti-cheat measures, and any decision (e.g. bans) from the organiser is final. There are a few easy challenges to get you started, but most of the board is medium, hard and insane challenges. Divisions High School is for current year high-school students in Australia and New Zealand. Register with your school email address. Accounts without a school email will be moved to Open. Open is for everyone else. Difficulty 3 easy, 11 medium, 13 hard, and 3 insane challenges. Categories Web, crypto, forensics, reverse engineering, stegano",
+      "summary": "HackYCTF is not a beginner friendly CTF. It is designed for experienced & skilled players to enhance their skills. As such, AI/LLMs of any kind is banned with our own anti-cheat measures, and any decision (e.g. bans) from the organiser is final. There are a few easy challenges to get you started, but most of the board is medium, hard and insane challenges. Divisions High School is for current year high-school students in Australia and New Zealand. Register with your school email address. Accounts without a school email will be moved to Open. Open is for everyone else. Difficulty 3 easy, 11 medium, 13 hard, and 3 insane challenges. Categories Web, crypto, forensics, reverse engineering, stega",
       "analysis_mode": "rules",
       "ai_confidence": null
     },
