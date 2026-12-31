@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T22:13:03.661140Z",
+  "generated_at": "2026-12-31T16:29:21.623759Z",
   "analysis": {
     "mode": "rules",
     "ai_analyzed": 0,
@@ -3191,7 +3191,7 @@
     {
       "name": "CTFtime",
       "status": "ok",
-      "count": 30,
+      "count": 29,
       "detail": "采集成功"
     },
     {
