@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T16:29:21.623759Z",
+  "generated_at": "2027-01-01T01:26:37.836745Z",
   "analysis": {
     "mode": "rules",
     "ai_analyzed": 0,
@@ -197,7 +197,7 @@
       "event_end": "2027-02-28T16:00:00Z",
       "published_at": "2027-02-26T04:00:00Z",
       "discovered_at": "2026-12-22T19:24:43.350252Z",
-      "summary": "FluffyOtterCTF will be hosting its inaugural season in 2027! The FluffyOtter team, along with its otter overlords, is delighted to welcome you to a weekend of hack-ing, rev-ing and pwn-ing! The organising team was brought together by shared goals of improving opportunities and accessibility for the world’s youth in cybersecurity and tech-related industries. Thus, this year’s challenges are specially tailored for beginners. However, we encourage participants of all backgrounds and skill levels to join and have fun (how can you resist our alluring otters?). Medium: Online Date: 26th - 28th February 2027 Note: We're looking for sponsors! Please contact us at admin@fluffyotterc.tf",
+      "summary": "FluffyOtterCTF will be hosting its inaugural season in 2027! The FluffyOtter team, along with its otter overlords, is delighted to welcome you to a weekend of hack-ing, rev-ing and pwn-ing! The organising team was brought together by shared goals of improving opportunities and accessibility for the world’s youth in cybersecurity and tech-related industries. Thus, this year’s challenges are specially tailored for beginners. However, we encourage participants of all backgrounds and skill levels to join and have fun (how can you resist our alluring otters?). Medium: Online Date: 26th - 28th February 2027 Socials: Website: https://fluffyotterc.tf/ Instagram: @fo.ctf Note: We're looking for spons",
       "analysis_mode": "rules",
       "ai_confidence": null
     },
